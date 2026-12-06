@@ -1,6 +1,6 @@
 {
- "versionCode": 4,
- "versionName": "1.0",
+ "versionCode": 5,
+ "versionName": "2.0",
  "apk": "https://github.com/rafiq-almuslim-app/qabl-ma-tishtri/releases/latest/download/qabl-ma-tishtri.apk",
- "notes": "أسعار محدّثة وموبايلات جديدة"
+ "notes": "تصميم كامل: كروت للموبايلات، شاشة نتائج، تفاصيل كل موبايل، وتحديث أسعار تلقائي"
 }
