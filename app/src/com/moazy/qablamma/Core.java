@@ -3,13 +3,18 @@ package com.moazy.qablamma;
 import org.json.*;
 import java.util.*;
 
-/** Pure logic: no Android dependencies, so it can be tested on a desktop JVM. */
+/** All data logic. No Android dependencies, so it can be unit-tested on a desktop JVM. */
 public final class Core {
 
   public static final class Ph {
-    public String br, m, net, src;
+    public String br, m, net, src, store, art;
     public int ram, sto, pr, q;
+    public int stores;          // shops stocking it, 0 when unknown
+    public int high;            // highest price seen, 0 when unknown
+    public int lw;              // price with local agent warranty, 0 when unknown
+    public LinkedHashMap<String,String> specs = new LinkedHashMap<String,String>();
     public String id(){ return br + " " + m; }
+    public String priceLabel(){ return fmt(pr) + " ج.م"; }
   }
 
   public static final class Data {
@@ -18,7 +23,6 @@ public final class Core {
     public boolean ok(){ return phones.size() >= 10; }
   }
 
-  /** Parses a prices file. Returns null when the payload is unusable. */
   public static Data parse(String json){
     if (json == null) return null;
     try {
@@ -28,15 +32,26 @@ public final class Core {
       for (int i = 0; i < a.length(); i++) {
         JSONObject j = a.getJSONObject(i);
         Ph p = new Ph();
-        p.br  = j.getString("brand");
-        p.m   = j.getString("model");
-        p.ram = j.getInt("ram");
-        p.sto = j.getInt("storage");
-        p.pr  = j.getInt("price");
-        p.net = j.optString("net", "4G");
-        p.q   = j.optInt("q", 5);
-        p.src = j.optString("src", "");
+        p.br     = j.getString("brand").trim();
+        p.m      = j.getString("model").trim();
+        p.ram    = j.getInt("ram");
+        p.sto    = j.getInt("storage");
+        p.pr     = j.getInt("price");
+        p.net    = j.optString("net", "4G");
+        p.q      = j.optInt("q", 5);
+        p.src    = j.optString("src", "");
+        p.store  = j.optString("store", "");
+        p.stores = j.optInt("stores", 0);
+        p.high   = j.optInt("high", 0);
+        p.lw     = j.optInt("lw", 0);
+        p.art    = j.optString("art", "");
+        JSONObject sp = j.optJSONObject("specs");
+        if (sp != null) {
+          Iterator<String> it = sp.keys();
+          while (it.hasNext()) { String k = it.next(); p.specs.put(k, sp.optString(k, "")); }
+        }
         if (p.br.isEmpty() || p.m.isEmpty() || p.pr <= 0) continue;
+        if (p.art.isEmpty()) p.art = artFor(p.br);
         d.phones.add(p);
       }
       d.asof = o.optString("asof", "");
@@ -46,7 +61,22 @@ public final class Core {
     }
   }
 
-  /** -1 when the text is not a usable budget, 0 when empty. Caps at 9 digits. */
+  public static String artFor(String brand){
+    String b = brand.toLowerCase(Locale.US);
+    if (b.contains("apple") || b.contains("iphone")) return "apple";
+    if (b.contains("samsung")) return "samsung";
+    if (b.contains("xiaomi") || b.contains("redmi") || b.contains("poco")) return "xiaomi";
+    if (b.contains("oppo")) return "oppo";
+    if (b.contains("honor")) return "honor";
+    if (b.contains("vivo")) return "vivo";
+    if (b.contains("realme")) return "realme";
+    if (b.contains("infinix")) return "infinix";
+    if (b.contains("tecno")) return "tecno";
+    if (b.contains("itel")) return "itel";
+    return "other";
+  }
+
+  /** -1 when the text is not a usable budget, 0 when empty. */
   public static int budget(String s){
     if (s == null) return 0;
     s = s.trim();
@@ -73,15 +103,22 @@ public final class Core {
     return s;
   }
 
-  /** Phones at or under the budget, best first. */
-  public static List<Ph> ranked(List<Ph> all, final int b, final String pri){
+  /** sort: best | cheap | power | space */
+  public static List<Ph> ranked(List<Ph> all, final int b, final String pri, final String sort){
     List<Ph> ok = new ArrayList<Ph>();
     for (Ph p : all) if (p.pr <= b) ok.add(p);
     Collections.sort(ok, new Comparator<Ph>(){
-      public int compare(Ph x, Ph y){ return Double.compare(score(y, pri), score(x, pri)); }
+      public int compare(Ph x, Ph y){
+        if ("cheap".equals(sort)) return Integer.compare(x.pr, y.pr);
+        if ("power".equals(sort)) return Double.compare(y.q * 10 + y.ram * 3, x.q * 10 + x.ram * 3);
+        if ("space".equals(sort)) return Integer.compare(y.sto, x.sto);
+        return Double.compare(score(y, pri), score(x, pri));
+      }
     });
     return ok;
   }
+
+  public static List<Ph> ranked(List<Ph> all, int b, String pri){ return ranked(all, b, pri, "best"); }
 
   public static Ph cheapest(List<Ph> all){
     Ph m = null;
@@ -89,22 +126,18 @@ public final class Core {
     return m;
   }
 
-  /** Best phone just above the budget, up to +20%. */
   public static Ph nextUp(List<Ph> all, int b, String pri){
     Ph nx = null;
     for (Ph p : all) if (p.pr > b && p.pr <= b * 1.2 && (nx == null || score(p, pri) > score(nx, pri))) nx = p;
     return nx;
   }
 
-  public static String fmt(int n){
-    return String.format(Locale.US, "%,d", n);
+  public static Ph find(List<Ph> all, String id){
+    for (Ph p : all) if (p.id().equals(id)) return p;
+    return null;
   }
 
-  /** Version/update descriptor served from the repo. Null when unusable. */
-  public static final class Upd {
-    public int code;
-    public String name = "", url = "", notes = "";
-  }
+  public static final class Upd { public int code; public String name = "", url = "", notes = ""; }
 
   public static Upd parseVersion(String json){
     if (json == null) return null;
@@ -115,11 +148,25 @@ public final class Core {
       u.name  = o.optString("versionName", "");
       u.url   = o.optString("apk", "");
       u.notes = o.optString("notes", "");
-      if (u.code <= 0 || u.url.isEmpty()) return null;
-      if (!u.url.startsWith("https://")) return null;
+      if (u.code <= 0 || u.url.isEmpty() || !u.url.startsWith("https://")) return null;
       return u;
     } catch (Exception e) {
       return null;
     }
   }
+
+  static final String[] MONTHS = {"يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"};
+
+  /** "2026-12-05" -> "5 ديسمبر 2026" */
+  public static String arabicDate(String iso){
+    try {
+      String[] p = iso.trim().split("-");
+      int y = Integer.parseInt(p[0]), m = Integer.parseInt(p[1]), d = Integer.parseInt(p[2]);
+      return d + " " + MONTHS[(m - 1 + 12) % 12] + " " + y;
+    } catch (Exception e) {
+      return iso == null ? "" : iso;
+    }
+  }
+
+  public static String fmt(int n){ return String.format(Locale.US, "%,d", n); }
 }

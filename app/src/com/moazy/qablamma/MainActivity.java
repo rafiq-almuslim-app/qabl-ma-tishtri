@@ -3,9 +3,10 @@ package com.moazy.qablamma;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.BitmapDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.InputFilter;
@@ -16,449 +17,322 @@ import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.*;
-import java.io.*;
-import java.net.*;
+import java.io.InputStream;
 import java.util.*;
 
 public class MainActivity extends Activity {
 
-  static final String PRICES_URL =
-    "https://raw.githubusercontent.com/rafiq-almuslim-app/qabl-ma-tishtri/main/prices.json";
-  static final String VERSION_URL =
-    "https://raw.githubusercontent.com/rafiq-almuslim-app/qabl-ma-tishtri/main/version.json";
-  static final int VERSION_CODE = 4;
-
-  static final int BG = 0xFF0B1220, CARD = 0xFF111C31, LINE = 0xFF1E2B47, AC = 0xFF22D3EE,
-                   TX = 0xFFE8EEF8, MU = 0xFF8FA3C4, DARK = 0xFF04222B, WN = 0xFFFBBF24, OK = 0xFF34D399,
-                   FIELD = 0xFF0B1424, BEST = 0xFF0F2A3D;
-
-  final List<Core.Ph> all = new ArrayList<Core.Ph>();
-  String asof = "";
+  LinearLayout root, updateBox, favWrap, quickRow;
+  EditText budgetField;
+  TextView errorLine, statusLine;
   String pri = "all";
-  final Set<String> favs = new LinkedHashSet<String>();
-  SharedPreferences sp;
-
-  EditText budget;
-  LinearLayout results, favBox, chipRow, updateBox;
-  TextView status;
-  float d;
-
-  int dp(int v){ return Math.round(v * d); }
-
-  GradientDrawable box(int color, int radius, int stroke){
-    GradientDrawable g = new GradientDrawable();
-    g.setColor(color);
-    g.setCornerRadius(dp(radius));
-    if (stroke != 0) g.setStroke(dp(1), stroke);
-    return g;
-  }
-
-  TextView tv(String text, int size, int color, boolean bold){
-    TextView v = new TextView(this);
-    v.setText(text);
-    v.setTextSize(size);
-    v.setTextColor(color);
-    if (bold) v.setTypeface(Typeface.DEFAULT_BOLD);
-    v.setTextDirection(View.TEXT_DIRECTION_RTL);
-    v.setGravity(Gravity.START);
-    return v;
-  }
-
-  LinearLayout.LayoutParams lp(int w, int h, int l, int t, int r, int b){
-    LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(w, h);
-    p.setMargins(dp(l), dp(t), dp(r), dp(b));
-    return p;
-  }
 
   @Override protected void onCreate(Bundle state){
     super.onCreate(state);
+    Ui.init(this);
+    setTheme(android.R.style.Theme_DeviceDefault_NoActionBar);
+    getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Ui.BG));
+    pri = Store.priority(this);
     try {
-      d = getResources().getDisplayMetrics().density;
-      sp = getSharedPreferences("qm", MODE_PRIVATE);
-      loadPrefs();
-      loadData();
-      buildUi();
-      int saved = sp.getInt("budget", 0);
-      if (saved > 0) { budget.setText(String.valueOf(saved)); run(false); }
-      else renderFavs();
-      refreshRemote();
-      checkUpdate();
+      setContentView(build());
+      restore();
+      refreshInBackground();
     } catch (Throwable t) {
-      showFallback(t);
+      android.util.Log.e("qablamma", "build failed", t);
+      setContentView(fallback());
     }
   }
 
-  void loadPrefs(){
-    try {
-      String f = sp.getString("favs", "");
-      if (f != null) for (String s : f.split("\\|")) if (!s.isEmpty()) favs.add(s);
-      String p = sp.getString("pri", "all");
-      if (p != null && !p.isEmpty()) pri = p;
-    } catch (Exception ignored) {}
-  }
-
-  void savePrefs(){
-    StringBuilder sb = new StringBuilder();
-    for (String s : favs) sb.append(s).append('|');
-    sp.edit().putString("favs", sb.toString()).putString("pri", pri).apply();
-  }
-
-  void loadData(){
-    String json = null;
-    try {
-      File f = new File(getFilesDir(), "prices.json");
-      if (f.exists()) json = read(new FileInputStream(f));
-    } catch (Exception ignored) {}
-    Core.Data d1 = Core.parse(json);
-    if (d1 == null) {
-      try { d1 = Core.parse(read(getAssets().open("prices.json"))); } catch (Exception ignored) {}
-    }
-    if (d1 != null) { all.clear(); all.addAll(d1.phones); asof = d1.asof; }
-  }
-
-  String read(InputStream in) throws IOException {
-    ByteArrayOutputStream o = new ByteArrayOutputStream();
-    byte[] buf = new byte[8192];
-    int n;
-    while ((n = in.read(buf)) > 0) o.write(buf, 0, n);
-    try { in.close(); } catch (Exception ignored) {}
-    return o.toString("UTF-8");
-  }
-
-  void refreshRemote(){
-    if (PRICES_URL == null || PRICES_URL.isEmpty()) return;
-    Thread t = new Thread(new Runnable(){
-      public void run(){
-        try {
-          HttpURLConnection c = (HttpURLConnection) new URL(PRICES_URL).openConnection();
-          c.setConnectTimeout(8000);
-          c.setReadTimeout(8000);
-          c.setRequestProperty("Accept", "application/json");
-          if (c.getResponseCode() != 200) return;
-          String json = read(c.getInputStream());
-          final Core.Data d2 = Core.parse(json);
-          if (d2 == null) return;
-          try {
-            FileOutputStream out = new FileOutputStream(new File(getFilesDir(), "prices.json"));
-            out.write(json.getBytes("UTF-8"));
-            out.close();
-          } catch (Exception ignored) {}
-          runOnUiThread(new Runnable(){
-            public void run(){
-              all.clear();
-              all.addAll(d2.phones);
-              asof = d2.asof;
-              status.setText("الأسعار محدّثة بتاريخ " + asof);
-              if (budget.getText().length() > 0) MainActivity.this.run(false);
-            }
-          });
-        } catch (Exception ignored) {}
-      }
-    });
-    t.setDaemon(true);
-    t.start();
-  }
-
-  void buildUi(){
-    ScrollView sv = new ScrollView(this);
-    sv.setBackgroundColor(BG);
-    sv.setFillViewport(true);
-    sv.setOverScrollMode(View.OVER_SCROLL_NEVER);
-    sv.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-
-    LinearLayout root = new LinearLayout(this);
-    root.setOrientation(LinearLayout.VERTICAL);
-    root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-    root.setPadding(dp(16), dp(40), dp(16), dp(32));
-    sv.addView(root, new ViewGroup.LayoutParams(-1, -2));
-
-    root.addView(tv("قبل ما تشتري", 28, TX, true), lp(-1, -2, 4, 0, 4, 0));
-    root.addView(tv("اكتب ميزانيتك، وهنقولك أحسن موبايل بفلوسك في السوق المصري", 14, MU, false), lp(-1, -2, 4, 6, 4, 8));
-
-    updateBox = new LinearLayout(this);
-    updateBox.setOrientation(LinearLayout.VERTICAL);
-    root.addView(updateBox, lp(-1, -2, 0, 0, 0, 0));
-
-    LinearLayout card = new LinearLayout(this);
-    card.setOrientation(LinearLayout.VERTICAL);
-    card.setBackground(box(CARD, 18, LINE));
-    card.setPadding(dp(16), dp(16), dp(16), dp(16));
-    root.addView(card, lp(-1, -2, 0, 0, 0, 8));
-
-    card.addView(tv("ميزانيتك بالجنيه", 13, MU, false));
-
-    budget = new EditText(this);
-    budget.setInputType(InputType.TYPE_CLASS_NUMBER);
-    budget.setFilters(new InputFilter[]{ new InputFilter.LengthFilter(9) });
-    budget.setHint("مثلاً 12000");
-    budget.setHintTextColor(0xFF4C5E80);
-    budget.setTextColor(TX);
-    budget.setTextSize(26);
-    budget.setTypeface(Typeface.DEFAULT_BOLD);
-    budget.setBackground(box(FIELD, 14, LINE));
-    budget.setPadding(dp(14), dp(10), dp(14), dp(10));
-    budget.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
-    budget.setSingleLine(true);
-    budget.setImeOptions(EditorInfo.IME_ACTION_DONE);
-    budget.setOnEditorActionListener(new TextView.OnEditorActionListener(){
-      public boolean onEditorAction(TextView v, int action, android.view.KeyEvent e){ run(true); return true; }
-    });
-    card.addView(budget, lp(-1, -2, 0, 8, 0, 12));
-
-    card.addView(tv("أهم حاجة عندك", 13, MU, false));
-
-    HorizontalScrollView hs = new HorizontalScrollView(this);
-    hs.setHorizontalScrollBarEnabled(false);
-    chipRow = new LinearLayout(this);
-    chipRow.setOrientation(LinearLayout.HORIZONTAL);
-    hs.addView(chipRow, new ViewGroup.LayoutParams(-2, -2));
-    card.addView(hs, lp(-1, -2, 0, 8, 0, 12));
-
-    String[][] chips = { {"all","متوازن"}, {"ram","أداء وسرعة"}, {"sto","مساحة كبيرة"}, {"5g","5G"}, {"brand","ماركة موثوقة"} };
-    for (String[] c : chips) {
-      final String key = c[0];
-      TextView t = tv(c[1], 14, TX, false);
-      t.setTag(key);
-      t.setPadding(dp(14), dp(8), dp(14), dp(8));
-      t.setOnClickListener(new View.OnClickListener(){
-        public void onClick(View v){
-          pri = key;
-          savePrefs();
-          styleChips();
-          if (budget.getText().length() > 0) run(false);
-        }
-      });
-      chipRow.addView(t, lp(-2, -2, 0, 0, 8, 0));
-    }
-    styleChips();
-
-    Button go = new Button(this);
-    go.setText("دلّني");
-    go.setTextSize(18);
-    go.setTextColor(DARK);
-    go.setTypeface(Typeface.DEFAULT_BOLD);
-    go.setAllCaps(false);
-    go.setBackground(box(AC, 14, 0));
-    go.setStateListAnimator(null);
-    go.setOnClickListener(new View.OnClickListener(){ public void onClick(View v){ run(true); } });
-    card.addView(go, lp(-1, dp(52), 0, 0, 0, 0));
-
-    results = new LinearLayout(this);
-    results.setOrientation(LinearLayout.VERTICAL);
-    root.addView(results, lp(-1, -2, 0, 8, 0, 0));
-
-    favBox = new LinearLayout(this);
-    favBox.setOrientation(LinearLayout.VERTICAL);
-    root.addView(favBox, lp(-1, -2, 0, 12, 0, 0));
-
-    LinearLayout statusRow = new LinearLayout(this);
-    statusRow.setOrientation(LinearLayout.HORIZONTAL);
-    statusRow.setGravity(Gravity.CENTER_VERTICAL);
-    status = tv("الأسعار بتاريخ " + asof, 12, OK, false);
-    statusRow.addView(status, new LinearLayout.LayoutParams(0, -2, 1f));
-    TextView refresh = tv("تحديث الأسعار", 12, AC, true);
-    refresh.setPadding(dp(12), dp(6), dp(12), dp(6));
-    refresh.setBackground(box(FIELD, 12, LINE));
-    refresh.setOnClickListener(new View.OnClickListener(){
-      public void onClick(View v){ status.setText("بجيب الأسعار الجديدة…"); refreshRemote(); checkUpdate(); }
-    });
-    statusRow.addView(refresh);
-    root.addView(statusRow, lp(-1, -2, 4, 20, 4, 0));
-
-    root.addView(tv("الأسعار هي أرخص سعر جديد ظاهر عند المتاجر المصرية على مواقع مقارنة الأسعار، وبتتغير كل يوم. اتأكد من السعر والضمان (ضمان الوكيل مش ضمان المحل) في المتجر قبل الدفع. التقييم الداخلي من عندنا وهو تقدير مش مقياس رسمي.",
-        12, MU, false), lp(-1, -2, 4, 6, 4, 0));
-
-    setContentView(sv);
-  }
-
-  void styleChips(){
-    if (chipRow == null) return;
-    for (int i = 0; i < chipRow.getChildCount(); i++) {
-      View v = chipRow.getChildAt(i);
-      if (!(v instanceof TextView)) continue;
-      TextView t = (TextView) v;
-      boolean on = pri.equals(t.getTag());
-      t.setBackground(on ? box(AC, 40, 0) : box(FIELD, 40, LINE));
-      t.setTextColor(on ? DARK : TX);
-      t.setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-    }
-  }
-
-  void run(boolean hideKeyboard){
-    if (hideKeyboard) {
-      try { ((InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE))
-              .hideSoftInputFromWindow(budget.getWindowToken(), 0); } catch (Exception ignored) {}
-    }
-    results.removeAllViews();
-    try { render(); }
-    catch (Throwable t) { note("حصلت مشكلة في العرض. جرّب رقم تاني."); }
+  @Override protected void onResume(){
+    super.onResume();
     try { renderFavs(); } catch (Throwable ignored) {}
   }
 
-  void render(){
-    int b = Core.budget(budget.getText().toString());
-    if (b == 0) { note("اكتب ميزانيتك الأول، مثلاً 12000."); return; }
-    if (b < 0 || b < 1000) { note("اكتب ميزانية صح بالجنيه (من 1000 جنيه وأكثر)."); return; }
-    if (all.isEmpty()) { note("بيانات الأسعار مش موجودة على التليفون. أعد تثبيت التطبيق."); return; }
+  // ---------------- layout ----------------
+  View build(){
+    ScrollView sv = new ScrollView(this);
+    sv.setBackgroundColor(Ui.BG);
+    sv.setFillViewport(true);
+    sv.setVerticalScrollBarEnabled(false);
+    sv.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
 
-    sp.edit().putInt("budget", b).apply();
+    root = Ui.column(this);
+    sv.addView(root, new ViewGroup.LayoutParams(-1, -2));
 
-    List<Core.Ph> ok = Core.ranked(all, b, pri);
-    if (ok.isEmpty()) {
-      Core.Ph m = Core.cheapest(all);
-      if (m != null) note("مفيش موبايل جديد بالمبلغ ده في الأسعار اللي معانا. أرخص واحد " + m.br + " " + m.m + " بـ " + Core.fmt(m.pr) + " ج.م.");
-      return;
+    // hero header
+    FrameLayout hero = new FrameLayout(this);
+    hero.setLayoutParams(new LinearLayout.LayoutParams(-1, Ui.dp(186)));
+    ImageView bg = new ImageView(this);
+    Bitmap heroBmp = Ui.image(this, "hero.png");
+    if (heroBmp != null) {
+      bg.setImageBitmap(heroBmp);
+      bg.setScaleType(ImageView.ScaleType.CENTER_CROP);
+    } else {
+      bg.setBackgroundColor(Ui.BG2);
     }
+    hero.addView(bg, new FrameLayout.LayoutParams(-1, -1));
 
-    results.addView(tv("أحسن اختيار بميزانيتك", 15, MU, true), lp(-1, -2, 4, 8, 4, 6));
-    results.addView(card(ok.get(0), "الأفضل ليك", true));
+    LinearLayout head = Ui.column(this);
+    head.setPadding(Ui.dp(20), Ui.dp(30), Ui.dp(20), 0);
+    hero.addView(head, new FrameLayout.LayoutParams(-1, -2, Gravity.TOP));
 
-    if (ok.size() > 1) {
-      results.addView(tv("بدائل قريبة", 15, MU, true), lp(-1, -2, 4, 16, 4, 0));
-      for (int i = 1; i < Math.min(4, ok.size()); i++) results.addView(card(ok.get(i), null, false));
-    }
+    FrameLayout brand = new FrameLayout(this);
+    ImageView mark = new ImageView(this);
+    Bitmap ic = Ui.image(this, "icon-512.png");
+    if (ic != null) mark.setImageBitmap(ic);
+    mark.setScaleType(ImageView.ScaleType.FIT_CENTER);
+    brand.addView(mark, new FrameLayout.LayoutParams(Ui.dp(50), Ui.dp(50), Gravity.RIGHT | Gravity.TOP));
+    LinearLayout brandText = Ui.column(this);
+    brandText.setPadding(0, 0, Ui.dp(62), 0);
+    brandText.addView(Ui.text(this, "قبل ما تشتري", 27, Ui.TX, true));
+    brandText.addView(Ui.muted(this, "أسعار السوق المصري · محدّثة أولاً بأول"));
+    brand.addView(brandText, new FrameLayout.LayoutParams(-1, -2));
+    head.addView(brand, Ui.lp(-1, -2, 0, 0, 0, 0));
 
-    Core.Ph nx = Core.nextUp(all, b, pri);
-    if (nx != null) {
-      TextView t = tv("لو تزود " + Core.fmt(nx.pr - b) + " جنيه: " + nx.br + " " + nx.m + " (" + nx.ram + "/" + nx.sto + " GB) بـ " + Core.fmt(nx.pr) + " ج.م.", 13, MU, false);
-      t.setBackground(box(CARD, 18, LINE));
-      t.setPadding(dp(16), dp(14), dp(16), dp(14));
-      results.addView(t, lp(-1, -2, 0, 12, 0, 0));
-    }
-  }
+    root.addView(hero);
 
-  void note(String s){
-    TextView t = tv(s, 14, TX, false);
-    t.setBackground(box(CARD, 18, LINE));
-    t.setPadding(dp(16), dp(14), dp(16), dp(14));
-    results.addView(t, lp(-1, -2, 0, 12, 0, 0));
-  }
+    // budget card, pulled up over the hero
+    LinearLayout card = Ui.column(this);
+    card.setBackground(Ui.gradientStroke(Ui.CARD2, Ui.CARD, 22, Ui.LINE));
+    card.setPadding(Ui.dp(16), Ui.dp(16), Ui.dp(16), Ui.dp(16));
+    root.addView(card, Ui.lp(-1, -2, 16, -52, 16, 0));
 
-  View card(final Core.Ph p, String tag, boolean best){
-    LinearLayout c = new LinearLayout(this);
-    c.setOrientation(LinearLayout.VERTICAL);
-    c.setBackground(box(best ? BEST : CARD, 18, best ? AC : LINE));
-    c.setPadding(dp(16), dp(14), dp(16), dp(14));
+    card.addView(Ui.section(this, "ميزانيتك بالجنيه"));
 
-    if (tag != null) {
-      TextView t = tv(tag, 12, DARK, true);
-      t.setBackground(box(AC, 20, 0));
-      t.setPadding(dp(10), dp(3), dp(10), dp(3));
-      c.addView(t, lp(-2, -2, 0, 0, 0, 8));
-    }
-
-    LinearLayout top = new LinearLayout(this);
-    top.setOrientation(LinearLayout.HORIZONTAL);
-    top.setGravity(Gravity.CENTER_VERTICAL);
-    top.addView(tv(p.br + " " + p.m, 19, TX, true), new LinearLayout.LayoutParams(0, -2, 1f));
-
-    final TextView star = tv(favs.contains(p.id()) ? "★" : "☆", 24, favs.contains(p.id()) ? WN : MU, false);
-    star.setPadding(dp(10), dp(4), dp(10), dp(4));
-    star.setOnClickListener(new View.OnClickListener(){
-      public void onClick(View v){
-        if (favs.contains(p.id())) favs.remove(p.id()); else favs.add(p.id());
-        savePrefs();
-        boolean f = favs.contains(p.id());
-        star.setText(f ? "★" : "☆");
-        star.setTextColor(f ? WN : MU);
-        renderFavs();
-      }
+    LinearLayout field = Ui.row(this);
+    field.setBackground(Ui.roundStroke(Ui.BG2, 16, Ui.LINE));
+    field.setPadding(Ui.dp(14), Ui.dp(6), Ui.dp(14), Ui.dp(6));
+    field.setGravity(Gravity.CENTER_VERTICAL);
+    budgetField = new EditText(this);
+    budgetField.setInputType(InputType.TYPE_CLASS_NUMBER);
+    budgetField.setFilters(new InputFilter[]{ new InputFilter.LengthFilter(7) });
+    budgetField.setTextColor(Ui.TX);
+    budgetField.setTextSize(30);
+    budgetField.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+    budgetField.setGravity(Gravity.CENTER);
+    budgetField.setTextDirection(View.TEXT_DIRECTION_LTR);
+    budgetField.setBackground(null);
+    budgetField.setHint("0000");
+    budgetField.setHintTextColor(0xFF3C4E6B);
+    budgetField.setSingleLine(true);
+    budgetField.setImeOptions(EditorInfo.IME_ACTION_DONE);
+    budgetField.setOnEditorActionListener(new TextView.OnEditorActionListener(){
+      public boolean onEditorAction(TextView v, int a, android.view.KeyEvent e){ go(); return true; }
     });
-    top.addView(star);
-    c.addView(top);
+    field.addView(budgetField, Ui.weight(1));
+    TextView cur = Ui.text(this, "ج.م", 15, Ui.MU, true);
+    cur.setPadding(Ui.dp(8), 0, 0, 0);
+    field.addView(cur);
+    card.addView(field, Ui.lp(-1, -2, 0, 8, 0, 0));
 
-    c.addView(tv(Core.fmt(p.pr) + " ج.م", 24, AC, true), lp(-2, -2, 0, 4, 0, 0));
+    errorLine = Ui.text(this, "", 12, 0xFFF87171, false);
+    errorLine.setVisibility(View.GONE);
+    card.addView(errorLine, Ui.lp(-1, -2, 2, 6, 2, 0));
 
-    LinearLayout specs = new LinearLayout(this);
-    specs.setOrientation(LinearLayout.HORIZONTAL);
-    String[] chips = { p.ram + " GB رام", p.sto + " GB تخزين", p.net };
-    for (String s : chips) {
-      TextView t = tv(s, 13, TX, true);
-      t.setBackground(box(FIELD, 10, LINE));
-      t.setPadding(dp(10), dp(4), dp(10), dp(4));
-      specs.addView(t, lp(-2, -2, 0, 0, 8, 0));
+    HorizontalScrollView hs = new HorizontalScrollView(this);
+    hs.setHorizontalScrollBarEnabled(false);
+    quickRow = Ui.row(this);
+    hs.addView(quickRow, new ViewGroup.LayoutParams(-2, -2));
+    card.addView(hs, Ui.lp(-1, -2, 0, 10, 0, 0));
+    int[] quick = {6000, 8000, 10000, 12000, 15000, 20000, 25000, 30000, 40000, 60000};
+    for (int q : quick) {
+      final int v = q;
+      TextView p = Ui.pill(this, Core.fmt(q), false, 12);
+      p.setTextSize(12);
+      p.setOnClickListener(new View.OnClickListener(){
+        public void onClick(View x){ budgetField.setText(String.valueOf(v)); errorLine.setVisibility(View.GONE); }
+      });
+      quickRow.addView(p, Ui.lp(-2, -2, 0, 0, 8, 0));
     }
-    c.addView(specs, lp(-2, -2, 0, 10, 0, 0));
 
-    c.addView(tv("أرخص سعر: " + p.src, 12, MU, false), lp(-1, -2, 0, 8, 0, 0));
+    card.addView(Ui.section(this, "أهم حاجة عندك"), Ui.lp(-1, -2, 0, 18, 0, 0));
+    HorizontalScrollView hs2 = new HorizontalScrollView(this);
+    hs2.setHorizontalScrollBarEnabled(false);
+    final LinearLayout priRow = Ui.row(this);
+    hs2.addView(priRow, new ViewGroup.LayoutParams(-2, -2));
+    card.addView(hs2, Ui.lp(-1, -2, 0, 8, 0, 0));
 
-    c.setLayoutParams(lp(-1, -2, 0, 10, 0, 0));
-    return c;
+    final String[] keys = {"all", "ram", "sto", "5g", "brand"};
+    final String[] labels = {"متوازن", "أداء وسرعة", "مساحة كبيرة", "5G", "ماركة موثوقة"};
+    for (int i = 0; i < keys.length; i++) {
+      final String k = keys[i];
+      TextView p = Ui.pill(this, labels[i], k.equals(pri), 14);
+      p.setTag(k);
+      p.setOnClickListener(new View.OnClickListener(){
+        public void onClick(View x){
+          pri = k;
+          Store.setPriority(MainActivity.this, k);
+          for (int j = 0; j < priRow.getChildCount(); j++) {
+            TextView c = (TextView) priRow.getChildAt(j);
+            boolean on = c.getTag().equals(pri);
+            c.setBackground(on ? Ui.round(Ui.AC, 14) : Ui.roundStroke(Ui.CARD2, 14, Ui.LINE));
+            c.setTextColor(on ? Ui.DARK : Ui.TX2);
+            c.setTypeface(Typeface.create("sans-serif", on ? Typeface.BOLD : Typeface.NORMAL));
+          }
+        }
+      });
+      priRow.addView(p, Ui.lp(-2, -2, 0, 0, 8, 0));
+    }
+
+    TextView cta = Ui.text(this, "اعرض أحسن اختيار", 17, Ui.DARK, true);
+    cta.setGravity(Gravity.CENTER);
+    cta.setIncludeFontPadding(false);
+    cta.setPadding(0, Ui.dp(17), 0, Ui.dp(17));
+    cta.setBackground(Ui.round(Ui.AC, 16));
+    cta.setOnClickListener(new View.OnClickListener(){ public void onClick(View v){ go(); } });
+    card.addView(cta, Ui.lp(-1, -2, 0, 16, 0, 0));
+
+    // update banner slot
+    updateBox = Ui.column(this);
+    root.addView(updateBox, Ui.lp(-1, -2, 16, 14, 16, 0));
+
+    // favourites
+    favWrap = Ui.column(this);
+    root.addView(favWrap, Ui.lp(-1, -2, 16, 8, 16, 0));
+
+    // footer
+    LinearLayout foot = Ui.column(this);
+    foot.setPadding(Ui.dp(16), Ui.dp(24), Ui.dp(16), Ui.dp(32));
+    root.addView(foot);
+
+    LinearLayout statusRow = Ui.row(this);
+    statusLine = Ui.muted(this, "");
+    statusLine.setMaxLines(1);
+    statusLine.setEllipsize(android.text.TextUtils.TruncateAt.END);
+    statusRow.addView(statusLine, Ui.weight(1));
+    TextView refresh = Ui.text(this, "تحديث الأسعار", 12, Ui.AC, true);
+    refresh.setBackground(Ui.roundStroke(Ui.CARD2, 12, Ui.LINE));
+    refresh.setPadding(Ui.dp(12), Ui.dp(7), Ui.dp(12), Ui.dp(7));
+    refresh.setOnClickListener(new View.OnClickListener(){ public void onClick(View v){ refreshInBackground(); } });
+    statusRow.addView(refresh);
+    foot.addView(statusRow);
+
+    foot.addView(Ui.text(this, "الأسعار أرخص سعر جديد ظاهر عند المتاجر المصرية على مواقع مقارنة الأسعار (PriceTeq · Faselly · Pricelens · Arkhas Feen)، وبتتغير كل يوم. اتأكد من السعر والضمان (ضمان الوكيل مش ضمان المحل) في المتجر قبل الدفع. التقييم الداخلي تقدير من عندنا مش مقياس رسمي.",
+        11, Ui.MU, false), Ui.lp(-1, -2, 0, 14, 0, 0));
+
+    return sv;
+  }
+
+  // ---------------- behaviour ----------------
+  void restore(){
+    int b = Store.lastBudget(this);
+    if (b > 0) budgetField.setText(String.valueOf(b));
+    Core.Data d = Store.data(this);
+    statusLine.setText(d == null ? "الأسعار مش محمّلة" : ("أسعار " + Core.arabicDate(d.asof)));
+    renderFavs();
+  }
+
+  void go(){
+    try { ((InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(budgetField.getWindowToken(), 0); } catch (Exception ignored) {}
+    int b = Core.budget(budgetField.getText().toString());
+    if (b == 0) { error("اكتب ميزانيتك الأول، مثلاً 12000"); return; }
+    if (b < 1000) { error("أقل ميزانية نقدر نساعدك بيها 1000 جنيه"); return; }
+    Core.Data d = Store.data(this);
+    if (d == null) { error("الأسعار مش محمّلة، اضغط تحديث الأسعار"); return; }
+    Store.setLastBudget(this, b);
+    Store.setPriority(this, pri);
+    Intent i = new Intent(this, ResultsActivity.class);
+    i.putExtra("budget", b);
+    i.putExtra("pri", pri);
+    startActivity(i);
+  }
+
+  void error(String s){
+    errorLine.setText(s);
+    errorLine.setVisibility(View.VISIBLE);
   }
 
   void renderFavs(){
-    favBox.removeAllViews();
-    List<Core.Ph> f = new ArrayList<Core.Ph>();
-    for (Core.Ph p : all) if (favs.contains(p.id())) f.add(p);
-    if (f.isEmpty()) return;
+    if (favWrap == null) return;
+    favWrap.removeAllViews();
+    Core.Data d = Store.data(this);
+    if (d == null) return;
+    Set<String> favs = Store.favs(this);
+    if (favs.isEmpty()) return;
 
-    favBox.addView(tv("⭐ المفضلة", 15, MU, true), lp(-1, -2, 4, 8, 4, 6));
+    LinearLayout head = Ui.row(this);
+    head.addView(Ui.section(this, "المفضلة"), Ui.weight(1));
+    head.addView(Ui.muted(this, favs.size() + " موبايل"));
+    favWrap.addView(head, Ui.lp(-1, -2, 2, 14, 2, 8));
 
-    LinearLayout box = new LinearLayout(this);
-    box.setOrientation(LinearLayout.VERTICAL);
-    box.setBackground(box(CARD, 18, LINE));
-    box.setPadding(dp(16), dp(8), dp(16), dp(8));
+    LinearLayout card = Ui.column(this);
+    card.setBackground(Ui.roundStroke(Ui.CARD, 20, Ui.LINE));
+    card.setPadding(Ui.dp(8), Ui.dp(4), Ui.dp(8), Ui.dp(4));
+    favWrap.addView(card, Ui.lp(-1, -2, 0, 0, 0, 0));
 
-    for (Core.Ph p : f) {
-      LinearLayout row = new LinearLayout(this);
-      row.setOrientation(LinearLayout.HORIZONTAL);
-      row.setGravity(Gravity.CENTER_VERTICAL);
-      row.setPadding(0, dp(10), 0, dp(10));
-      row.addView(tv(p.br + " " + p.m + "\n" + p.ram + "/" + p.sto + " GB", 14, TX, true),
-                  new LinearLayout.LayoutParams(0, -2, 1f));
-      row.addView(tv(Core.fmt(p.pr) + " ج.م", 16, AC, true));
-      box.addView(row);
+    int n = 0;
+    for (final Core.Ph p : d.phones) {
+      if (!favs.contains(p.id())) continue;
+      if (n++ >= 4) break;
+      LinearLayout r = Ui.row(this);
+      r.setPadding(Ui.dp(6), Ui.dp(8), Ui.dp(6), Ui.dp(8));
+      ImageView a = new ImageView(this);
+      Bitmap bm = Ui.art(this, p.art);
+      if (bm != null) a.setImageBitmap(bm);
+      a.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(34), Ui.dp(44)));
+      a.setScaleType(ImageView.ScaleType.FIT_CENTER);
+      r.addView(a, Ui.lp(34, 44, 0, 0, 12, 0));
+      LinearLayout t = Ui.column(this);
+      t.addView(Ui.text(this, p.br + " " + p.m, 14, Ui.TX, true));
+      t.addView(Ui.muted(this, p.ram + "/" + p.sto + " GB · " + p.net));
+      r.addView(t, Ui.weight(1));
+      r.addView(Ui.text(this, p.priceLabel(), 14, Ui.AC, true));
+      r.setOnClickListener(new View.OnClickListener(){
+        public void onClick(View v){
+          Intent i = new Intent(MainActivity.this, DetailsActivity.class);
+          i.putExtra("id", p.id());
+          startActivity(i);
+        }
+      });
+      card.addView(r);
     }
-    favBox.addView(box, lp(-1, -2, 0, 0, 0, 0));
   }
 
-  void checkUpdate(){
-    if (VERSION_URL == null || VERSION_URL.isEmpty()) return;
+  void refreshInBackground(){
+    statusLine.setText("بنحدّث الأسعار…");
     Thread t = new Thread(new Runnable(){
       public void run(){
-        try {
-          HttpURLConnection c = (HttpURLConnection) new URL(VERSION_URL).openConnection();
-          c.setConnectTimeout(8000);
-          c.setReadTimeout(8000);
-          c.setRequestProperty("Cache-Control", "no-cache");
-          if (c.getResponseCode() != 200) return;
-          final Core.Upd u = Core.parseVersion(read(c.getInputStream()));
-          if (u == null || u.code <= VERSION_CODE) return;
-          runOnUiThread(new Runnable(){ public void run(){ renderUpdate(u); } });
-        } catch (Exception ignored) {}
+        final Core.Data d = Store.refresh(MainActivity.this);
+        final Core.Upd u = Store.checkVersion();
+        runOnUiThread(new Runnable(){
+          public void run(){
+            if (d != null) { statusLine.setText("أسعار " + Core.arabicDate(d.asof)); renderFavs(); }
+            else statusLine.setText(Store.data(MainActivity.this) == null ? "الأسعار مش محمّلة" : "مش قادرين نجيب تحديث دلوقتي");
+            if (u != null) showUpdate(u);
+          }
+        });
       }
     });
     t.setDaemon(true);
     t.start();
   }
 
-  void renderUpdate(final Core.Upd u){
-    if (updateBox == null || updateBox.getChildCount() > 0) return;
-    LinearLayout b = new LinearLayout(this);
-    b.setOrientation(LinearLayout.VERTICAL);
-    b.setBackground(box(BEST, 16, AC));
-    b.setPadding(dp(14), dp(12), dp(14), dp(12));
-    b.addView(tv("في نسخة جديدة من التطبيق" + (u.name.isEmpty() ? "" : " (" + u.name + ")"), 14, TX, true));
-    if (!u.notes.isEmpty()) b.addView(tv(u.notes, 12, MU, false), lp(-1, -2, 0, 4, 0, 8));
-    TextView go = tv("نزّل التحديث", 14, DARK, true);
-    go.setBackground(box(AC, 12, 0));
-    go.setPadding(dp(14), dp(8), dp(14), dp(8));
+  void showUpdate(final Core.Upd u){
+    if (updateBox.getChildCount() > 0) return;
+    LinearLayout b = Ui.column(this);
+    b.setBackground(Ui.gradientStroke(0xFF10303C, Ui.CARD, 18, Ui.AC));
+    b.setPadding(Ui.dp(14), Ui.dp(12), Ui.dp(14), Ui.dp(12));
+    b.addView(Ui.text(this, "في نسخة جديدة من التطبيق" + (u.name.isEmpty() ? "" : " · " + u.name), 14, Ui.TX, true));
+    if (!u.notes.isEmpty()) b.addView(Ui.muted(this, u.notes), Ui.lp(-1, -2, 0, 4, 0, 8));
+    TextView go = Ui.text(this, "نزّل التحديث", 13, Ui.DARK, true);
+    go.setGravity(Gravity.CENTER);
+    go.setBackground(Ui.round(Ui.AC, 12));
+    go.setPadding(Ui.dp(14), Ui.dp(8), Ui.dp(14), Ui.dp(8));
     go.setOnClickListener(new View.OnClickListener(){
       public void onClick(View v){
         try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u.url))); } catch (Exception ignored) {}
       }
     });
-    b.addView(go, lp(-2, -2, 0, 4, 0, 0));
-    updateBox.addView(b, lp(-1, -2, 0, 0, 0, 10));
+    b.addView(go, Ui.lp(-2, -2, 0, 2, 0, 0));
+    updateBox.addView(b);
   }
 
-  void showFallback(Throwable t){
-    LinearLayout l = new LinearLayout(this);
-    l.setOrientation(LinearLayout.VERTICAL);
-    l.setBackgroundColor(BG);
-    l.setPadding(dp(24), dp(48), dp(24), dp(24));
-    l.addView(tv("قبل ما تشتري", 24, TX, true));
-    l.addView(tv("حصلت مشكلة في التشغيل. اقفل التطبيق وافتحه تاني.", 14, MU, false), lp(-1, -2, 0, 12, 0, 0));
-    setContentView(l);
+  View fallback(){
+    LinearLayout l = Ui.column(this);
+    l.setBackgroundColor(Ui.BG);
+    l.setPadding(Ui.dp(24), Ui.dp(60), Ui.dp(24), Ui.dp(24));
+    l.addView(Ui.h1(this, "قبل ما تشتري"));
+    l.addView(Ui.body(this, "حصلت مشكلة في التشغيل. اقفل التطبيق وافتحه تاني."), Ui.lp(-1, -2, 0, 12, 0, 0));
+    return l;
   }
 }

@@ -1,31 +1,42 @@
 # قبل ما تشتري — Qabl Ma Tishtri
 
-Android app: type a budget, get the best phone for that money at Egyptian market prices.
+تطبيق أندرويد: تكتب ميزانيتك بالجنيه، يطلعلك أحسن موبايل تقدر تشتريه بأسعار السوق المصري الحقيقية.
 
-## Files the app reads at runtime
-- `prices.json` (repo root, main branch) — the price list. The app downloads it on open,
-  validates it, caches it, and falls back to the copy bundled inside the APK.
-- `version.json` (repo root, main branch) — the current build. When `versionCode` is higher
-  than the installed build, the app shows a "new version" banner with a download button.
+- **النسخة الحالية:** 2.0 (versionCode 5)
+- **الحزمة:** `com.moazy.qablamma`
+- **الملف الجاهز:** `dist/qabl-ma-tishtri.apk` (موقّع، يتثبت على أي أندرويد 5.0+)
+- **بيانات الأسعار:** 51 موبايل، 9 ماركات، بتاريخ 2026-12-05
 
-Both URLs are the two constants `PRICES_URL` and `VERSION_URL` in
-`app/src/com/moazy/qablamma/MainActivity.java`, pointing at
-`https://raw.githubusercontent.com/rafiq-almuslim-app/qabl-ma-tishtri/main/...`.
+## الشاشات
+1. **الرئيسية** — خانة الميزانية، اختصارات سريعة (6 آلاف لـ 60 ألف)، اختيار اللي يهمك (متوازن / أداء وسرعة / مساحة كبيرة / 5G)، وزرار «اعرض أحسن اختيار»، وقائمة المفضلة.
+2. **النتائج** — أحسن اختيار في كارت كبير + بدائل في نفس الميزانية، وترتيب حسب الأفضل / الأرخص / الأقوى / أكبر مساحة.
+3. **التفاصيل** — صورة الموبايل، السعر وأرخص متجر، المواصفات، تقييمنا من 10، ومصدر السعر وتاريخه.
 
-## Updating prices
-Edit `prices.json` (`asof` = date, `phones[]` = brand, model, ram, storage, price, net, q, src),
-commit to `main`. Every installed app picks it up on its next open. No new APK needed.
+## الملفات اللي التطبيق بيقراها من النت
+- `prices.json` في جذر الريبو (فرع `main`) — قائمة الأسعار. التطبيق بينزّلها أول ما يفتح، بيتحقق منها، بيخزّنها، ولو النت قطع بيرجع للنسخة اللي جوه الحزمة.
+- `version.json` في جذر الريبو — آخر نسخة. لو `versionCode` فيها أكبر من اللي متثبت، التطبيق بيظهر شريط «فيه نسخة جديدة» بزرار تحميل.
 
-## Shipping a new build
-1. Bump `VERSION_CODE` in `MainActivity.java` and `versionCode` in `version.json`.
-2. `JAVA_HOME=... ANDROID_SDK=... ./build.sh`
-3. Upload `dist/qabl-ma-tishtri.apk` to a GitHub release with the asset name
-   `qabl-ma-tishtri.apk`, so `releases/latest/download/qabl-ma-tishtri.apk` always points at the newest build.
+اللينكات ثابتة في `Store.java`:
+`https://raw.githubusercontent.com/rafiq-almuslim-app/qabl-ma-tishtri/main/prices.json`
+`https://raw.githubusercontent.com/rafiq-almuslim-app/qabl-ma-tishtri/main/version.json`
 
-## Signing
-The keystore is deliberately NOT in this public repo. It is kept in the private repo
-`rafiq-almuslim-app/qabl-ma-tishtri-key` as `ks.jks` (alias `app`; alias and passwords are in
-that repo's NOTES.md). Download it to `signing/ks.jks` before running build.sh.
+## تحديث الأسعار (من غير APK جديد)
+عدّل `prices.json` (`asof` = التاريخ، و`phones[]`: brand, model, ram, storage, price, net, q, src)
+واعمل commit على `main`. كل تطبيق متثبت بياخد التحديث أول ما يتفتح.
 
-Every future build MUST be signed with that key, otherwise it cannot install over an existing
-copy and the user would have to uninstall, losing his favourites and saved budget.
+## بناء نسخة جديدة
+1. زوّد `android:versionCode` في `app/AndroidManifest.xml` و`VERSION_CODE` في `app/src/com/moazy/qablamma/Store.java`.
+2. زوّد `versionCode` في `version.json`.
+3. نزّل مفتاح التوقيع من الريبو الخاص `qabl-ma-tishtri-key` إلى `signing/ks.jks`.
+4. `KS_PASS=... KEY_PASS=... JAVA_HOME=/path/to/jdk17 ANDROID_SDK=/path/to/android-sdk ./build.sh`
+5. ارفع `dist/qabl-ma-tishtri.apk` في GitHub Release باسم الأصل `qabl-ma-tishtri.apk` عشان لينك
+   `releases/latest/download/qabl-ma-tishtri.apk` يفضل دايماً على آخر نسخة.
+
+## التوقيع
+مفتاح التوقيع **مش** في الريبو العام، والباسورد كمان مش هنا. الاتنين في الريبو الخاص
+`rafiq-almuslim-app/qabl-ma-tishtri-key` (`ks.jks` + `NOTES.md`). أي بناء جديد لازم يتوقّع بنفس المفتاح،
+وإلا مش هيتثبت فوق النسخة اللي على التليفون.
+
+## الصور
+الصور كلها مرسومة جوه التطبيق نفسه (`app/assets/phones/*.png` + `hero.png` + `icon-512.png`)،
+فالتطبيق بيشتغل من غير نت ومن غير ما يحمّل صور من أي مكان.
