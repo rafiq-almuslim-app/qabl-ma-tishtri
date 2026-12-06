@@ -13,7 +13,7 @@ public final class Store {
       "https://raw.githubusercontent.com/rafiq-almuslim-app/qabl-ma-tishtri/main/prices.json";
   public static final String VERSION_URL =
       "https://raw.githubusercontent.com/rafiq-almuslim-app/qabl-ma-tishtri/main/version.json";
-  public static final int VERSION_CODE = 5;
+  public static final int VERSION_CODE = 6;
   public static final String VERSION_NAME = "2.0";
 
   private static Core.Data cache;
