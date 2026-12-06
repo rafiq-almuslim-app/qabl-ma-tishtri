@@ -23,7 +23,9 @@ cd "$ROOT/app"
 "$JAVA_HOME/bin/javac" -encoding UTF-8 -source 8 -target 8 -Xlint:-options -classpath "$AJ" \
   -d "$OUT/classes" "$OUT/gen/com/moazy/qablamma/R.java" src/com/moazy/qablamma/*.java
 "$BT/d8" --release --lib "$AJ" --min-api 21 --output "$OUT" $(find "$OUT/classes" -name '*.class')
-cd "$OUT/apk" && unzip -q ../base.apk && cp ../classes.dex . && zip -q -r -X ../unsigned.apk . && cd "$OUT"
+cd "$OUT/apk" && unzip -q ../base.apk && cp ../classes.dex .
+# resources.arsc must be STORED (uncompressed) on Android 11+, else install fails
+zip -q -r -X ../unsigned.apk . -x resources.arsc && zip -q -X -0 ../unsigned.apk resources.arsc && cd "$OUT"
 "$BT/zipalign" -f 4 unsigned.apk aligned.apk
 "$BT/apksigner" sign --ks "$ROOT/signing/ks.jks" --ks-pass "pass:$KS_PASS" \
   --key-pass "pass:$KEY_PASS" --out "$ROOT/dist/qabl-ma-tishtri.apk" aligned.apk
