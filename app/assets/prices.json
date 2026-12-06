@@ -1,0 +1,515 @@
+{
+ "asof": "2026-12-05",
+ "phones": [
+  {
+   "brand": "Itel",
+   "model": "A100c",
+   "ram": 2,
+   "storage": 64,
+   "price": 6250,
+   "net": "4G",
+   "q": 2,
+   "src": "Elshennawy Stores · PriceTeq"
+  },
+  {
+   "brand": "Tecno",
+   "model": "Spark Go 3",
+   "ram": 4,
+   "storage": 64,
+   "price": 6970,
+   "net": "4G",
+   "q": 3,
+   "src": "Raneen · PriceTeq"
+  },
+  {
+   "brand": "Honor",
+   "model": "Choice T10",
+   "ram": 4,
+   "storage": 64,
+   "price": 6999,
+   "net": "4G",
+   "q": 3,
+   "src": "Elghazawy · PriceTeq"
+  },
+  {
+   "brand": "Xiaomi",
+   "model": "Redmi A7",
+   "ram": 3,
+   "storage": 64,
+   "price": 7699,
+   "net": "4G",
+   "q": 3,
+   "src": "Aman Stores · PriceTeq"
+  },
+  {
+   "brand": "Honor",
+   "model": "Play 20a",
+   "ram": 4,
+   "storage": 64,
+   "price": 7550,
+   "net": "4G",
+   "q": 3,
+   "src": "Smart Shop IT · PriceTeq"
+  },
+  {
+   "brand": "Infinix",
+   "model": "Smart 20",
+   "ram": 4,
+   "storage": 64,
+   "price": 7799,
+   "net": "4G",
+   "q": 3,
+   "src": "Aman Stores · PriceTeq"
+  },
+  {
+   "brand": "Xiaomi",
+   "model": "Redmi A7 Pro",
+   "ram": 4,
+   "storage": 64,
+   "price": 8499,
+   "net": "4G",
+   "q": 4,
+   "src": "Aman Stores · PriceTeq"
+  },
+  {
+   "brand": "Honor",
+   "model": "X5c Plus",
+   "ram": 4,
+   "storage": 128,
+   "price": 8499,
+   "net": "4G",
+   "q": 4,
+   "src": "Vodafone · PriceTeq"
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy A07s",
+   "ram": 4,
+   "storage": 64,
+   "price": 8599,
+   "net": "4G",
+   "q": 4,
+   "src": "Elghazawy · PriceTeq"
+  },
+  {
+   "brand": "Realme",
+   "model": "C100i",
+   "ram": 4,
+   "storage": 64,
+   "price": 8699,
+   "net": "4G",
+   "q": 3,
+   "src": "Technology Valley · PriceTeq"
+  },
+  {
+   "brand": "Vivo",
+   "model": "Y05",
+   "ram": 4,
+   "storage": 64,
+   "price": 8800,
+   "net": "4G",
+   "q": 3,
+   "src": "Aman Stores · PriceTeq"
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy A08",
+   "ram": 4,
+   "storage": 64,
+   "price": 8999,
+   "net": "4G",
+   "q": 5,
+   "src": "Technology Valley · PriceTeq"
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy A07",
+   "ram": 4,
+   "storage": 64,
+   "price": 9250,
+   "net": "4G",
+   "q": 4,
+   "src": "El Avocato · PriceTeq"
+  },
+  {
+   "brand": "Tecno",
+   "model": "Spark 50",
+   "ram": 6,
+   "storage": 128,
+   "price": 9299,
+   "net": "4G",
+   "q": 5,
+   "src": "Etisalat · PriceTeq"
+  },
+  {
+   "brand": "Oppo",
+   "model": "A6x",
+   "ram": 4,
+   "storage": 64,
+   "price": 9499,
+   "net": "4G",
+   "q": 4,
+   "src": "Elghazawy · PriceTeq"
+  },
+  {
+   "brand": "Infinix",
+   "model": "Hot 70",
+   "ram": 4,
+   "storage": 128,
+   "price": 9899,
+   "net": "4G",
+   "q": 5,
+   "src": "Vodafone · PriceTeq"
+  },
+  {
+   "brand": "Honor",
+   "model": "X7e",
+   "ram": 4,
+   "storage": 128,
+   "price": 10999,
+   "net": "4G",
+   "q": 5,
+   "src": "Smart Shop IT · PriceTeq"
+  },
+  {
+   "brand": "Honor",
+   "model": "X6e",
+   "ram": 4,
+   "storage": 128,
+   "price": 10999,
+   "net": "4G",
+   "q": 4,
+   "src": "Vodafone · PriceTeq"
+  },
+  {
+   "brand": "Vivo",
+   "model": "Y11d",
+   "ram": 4,
+   "storage": 128,
+   "price": 10699,
+   "net": "4G",
+   "q": 4,
+   "src": "Raneen · PriceTeq"
+  },
+  {
+   "brand": "Xiaomi",
+   "model": "Redmi 17",
+   "ram": 4,
+   "storage": 256,
+   "price": 11199,
+   "net": "4G",
+   "q": 5,
+   "src": "Aman Stores · PriceTeq"
+  },
+  {
+   "brand": "Xiaomi",
+   "model": "Redmi 15c",
+   "ram": 6,
+   "storage": 128,
+   "price": 11999,
+   "net": "4G",
+   "q": 5,
+   "src": "iMedia · PriceTeq"
+  },
+  {
+   "brand": "Realme",
+   "model": "C100x",
+   "ram": 6,
+   "storage": 128,
+   "price": 12222,
+   "net": "4G",
+   "q": 5,
+   "src": "Raneen · PriceTeq"
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy A17",
+   "ram": 4,
+   "storage": 128,
+   "price": 12499,
+   "net": "4G",
+   "q": 6,
+   "src": "Raya Shop · PriceTeq"
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy A18",
+   "ram": 4,
+   "storage": 128,
+   "price": 12650,
+   "net": "4G",
+   "q": 6,
+   "src": "El Avocato · PriceTeq"
+  },
+  {
+   "brand": "Oppo",
+   "model": "A6",
+   "ram": 4,
+   "storage": 128,
+   "price": 12790,
+   "net": "4G",
+   "q": 6,
+   "src": "Aman Stores · PriceTeq"
+  },
+  {
+   "brand": "Vivo",
+   "model": "Y21",
+   "ram": 4,
+   "storage": 128,
+   "price": 12850,
+   "net": "4G",
+   "q": 4,
+   "src": "Etisalat · PriceTeq"
+  },
+  {
+   "brand": "Vivo",
+   "model": "Y31d",
+   "ram": 6,
+   "storage": 128,
+   "price": 13950,
+   "net": "4G",
+   "q": 5,
+   "src": "Raneen · PriceTeq"
+  },
+  {
+   "brand": "Realme",
+   "model": "C100",
+   "ram": 6,
+   "storage": 128,
+   "price": 14299,
+   "net": "4G",
+   "q": 5,
+   "src": "Sharaf DG · PriceTeq"
+  },
+  {
+   "brand": "Infinix",
+   "model": "Note Edge",
+   "ram": 8,
+   "storage": 256,
+   "price": 14499,
+   "net": "5G",
+   "q": 7,
+   "src": "Elghazawy · PriceTeq"
+  },
+  {
+   "brand": "Realme",
+   "model": "C85",
+   "ram": 8,
+   "storage": 256,
+   "price": 14600,
+   "net": "4G",
+   "q": 6,
+   "src": "El Avocato · PriceTeq"
+  },
+  {
+   "brand": "Xiaomi",
+   "model": "Redmi Note 17",
+   "ram": 6,
+   "storage": 256,
+   "price": 15000,
+   "net": "4G",
+   "q": 7,
+   "src": "El Avocato · PriceTeq"
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy A17 5G",
+   "ram": 8,
+   "storage": 256,
+   "price": 17299,
+   "net": "5G",
+   "q": 7,
+   "src": "Pricelens"
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy A27",
+   "ram": 8,
+   "storage": 128,
+   "price": 17699,
+   "net": "5G",
+   "q": 7,
+   "src": "Pricelens"
+  },
+  {
+   "brand": "Xiaomi",
+   "model": "Redmi Note 15 Pro",
+   "ram": 8,
+   "storage": 256,
+   "price": 21496,
+   "net": "5G",
+   "q": 8,
+   "src": "Faselly"
+  },
+  {
+   "brand": "Honor",
+   "model": "600 Lite",
+   "ram": 8,
+   "storage": 256,
+   "price": 21990,
+   "net": "5G",
+   "q": 7,
+   "src": "Faselly"
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy A56",
+   "ram": 8,
+   "storage": 256,
+   "price": 21999,
+   "net": "5G",
+   "q": 8,
+   "src": "Faselly"
+  },
+  {
+   "brand": "Honor",
+   "model": "X9d",
+   "ram": 8,
+   "storage": 256,
+   "price": 22499,
+   "net": "5G",
+   "q": 8,
+   "src": "Faselly"
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy A37",
+   "ram": 8,
+   "storage": 256,
+   "price": 22499,
+   "net": "5G",
+   "q": 8,
+   "src": "Faselly"
+  },
+  {
+   "brand": "Vivo",
+   "model": "V70 FE",
+   "ram": 8,
+   "storage": 256,
+   "price": 22990,
+   "net": "5G",
+   "q": 8,
+   "src": "Faselly"
+  },
+  {
+   "brand": "Oppo",
+   "model": "Reno 15f",
+   "ram": 8,
+   "storage": 256,
+   "price": 22999,
+   "net": "5G",
+   "q": 8,
+   "src": "Faselly"
+  },
+  {
+   "brand": "Infinix",
+   "model": "Note 60 Pro",
+   "ram": 12,
+   "storage": 256,
+   "price": 27499,
+   "net": "5G",
+   "q": 8,
+   "src": "Faselly"
+  },
+  {
+   "brand": "Realme",
+   "model": "16 Pro",
+   "ram": 8,
+   "storage": 256,
+   "price": 27999,
+   "net": "5G",
+   "q": 8,
+   "src": "Faselly"
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy A57",
+   "ram": 8,
+   "storage": 256,
+   "price": 25460,
+   "net": "5G",
+   "q": 9,
+   "src": "Faselly"
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S26 Ultra",
+   "ram": 12,
+   "storage": 256,
+   "price": 70750,
+   "net": "5G",
+   "q": 10,
+   "src": "Jumia · ضمان محلي · Arkhas Feen ٢٩ نوفمبر"
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S26 FE",
+   "ram": 8,
+   "storage": 256,
+   "price": 42999,
+   "net": "5G",
+   "q": 9,
+   "src": "Raya · Prices Tracker"
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S25 Ultra",
+   "ram": 12,
+   "storage": 256,
+   "price": 43800,
+   "net": "5G",
+   "q": 10,
+   "src": "Al Sheikh Stores · مستورد بدون ضمان الوكيل · Arkhas Feen ٢٨ نوفمبر"
+  },
+  {
+   "brand": "Apple",
+   "model": "iPhone 17 (مستورد بدون ضمان الوكيل)",
+   "ram": 8,
+   "storage": 256,
+   "price": 52999,
+   "net": "5G",
+   "q": 9,
+   "src": "Ennap · مستورد بدون ضمان الوكيل · الوكيل 66,999 · Arkhas Feen ٢٨ نوفمبر"
+  },
+  {
+   "brand": "Apple",
+   "model": "iPhone 17 Pro",
+   "ram": 12,
+   "storage": 256,
+   "price": 59999,
+   "net": "5G",
+   "q": 10,
+   "src": "Al Sheikh Stores · مستورد بدون ضمان الوكيل · Arkhas Feen ٢٨ نوفمبر"
+  },
+  {
+   "brand": "Apple",
+   "model": "iPhone 17 Pro Max",
+   "ram": 12,
+   "storage": 256,
+   "price": 62250,
+   "net": "5G",
+   "q": 10,
+   "src": "Al Sheikh Stores · مستورد بدون ضمان الوكيل · Arkhas Feen ٢٨ نوفمبر"
+  },
+  {
+   "brand": "Apple",
+   "model": "iPhone 18 Pro",
+   "ram": 12,
+   "storage": 256,
+   "price": 71000,
+   "net": "5G",
+   "q": 10,
+   "src": "Al Sheikh Stores · مستورد بدون ضمان الوكيل · Arkhas Feen ٢٨ نوفمبر"
+  },
+  {
+   "brand": "Apple",
+   "model": "iPhone 18 Pro Max",
+   "ram": 12,
+   "storage": 256,
+   "price": 77000,
+   "net": "5G",
+   "q": 10,
+   "src": "Al Sheikh Stores · مستورد بدون ضمان الوكيل · Arkhas Feen ٢٨ نوفمبر"
+  }
+ ]
+}
