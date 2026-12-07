@@ -1,515 +1,1553 @@
 {
- "asof": "2026-12-05",
+ "asof": "2026-12-07",
  "phones": [
   {
    "brand": "Itel",
    "model": "A100c",
    "ram": 2,
    "storage": 64,
-   "price": 6250,
+   "price": 4100,
    "net": "4G",
    "q": 2,
-   "src": "Elshennawy Stores · PriceTeq"
+   "src": "Bkam",
+   "store": "Elghazawy",
+   "stores": 1,
+   "high": 4100,
+   "specs": {
+    "screen": "6.6",
+    "hz": "90",
+    "chip": "Unisoc T7100",
+    "batt": "5000",
+    "rear": "8",
+    "front": "5",
+    "os": "15",
+    "fps": "جانبي",
+    "w": "10",
+    "variants": [
+     "2/64",
+     "3/64",
+     "4/64",
+     "4/128"
+    ],
+    "res": "720x1612"
+   },
+   "id": "itel-a100c"
   },
   {
    "brand": "Tecno",
    "model": "Spark Go 3",
    "ram": 4,
    "storage": 64,
-   "price": 6970,
+   "price": 7149,
    "net": "4G",
    "q": 3,
-   "src": "Raneen · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 7149,
+   "specs": {
+    "screen": "6.74",
+    "hz": "120",
+    "chip": "Unisoc T7250",
+    "batt": "5000",
+    "rear": "13",
+    "front": "8",
+    "os": "15",
+    "fps": "جانبي",
+    "w": "15",
+    "variants": [
+     "4/64",
+     "4/128"
+    ],
+    "res": "720x1600"
+   },
+   "id": "tecno-spark-go-3"
   },
   {
    "brand": "Honor",
    "model": "Choice T10",
    "ram": 4,
    "storage": 64,
-   "price": 6999,
+   "price": 7299,
    "net": "4G",
    "q": 3,
-   "src": "Elghazawy · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 7299,
+   "specs": {
+    "screen": "6.75",
+    "hz": "90",
+    "chip": "Unisoc T615",
+    "batt": "5000",
+    "rear": "13",
+    "front": "5",
+    "os": "15",
+    "fps": "جانبي",
+    "w": "10",
+    "res": "720×1600"
+   },
+   "id": "honor-choice-t10"
   },
   {
    "brand": "Xiaomi",
    "model": "Redmi A7",
    "ram": 3,
    "storage": 64,
-   "price": 7699,
+   "price": 7450,
    "net": "4G",
    "q": 3,
-   "src": "Aman Stores · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 7450,
+   "specs": {
+    "screen": "6.88",
+    "hz": "120",
+    "chip": "Unisoc T7250",
+    "batt": "5200",
+    "rear": "13",
+    "front": "8",
+    "os": "15",
+    "fps": "جانبي",
+    "w": "15",
+    "variants": [
+     "3/64"
+    ],
+    "res": "720x1640"
+   },
+   "id": "xiaomi-redmi-a7"
   },
   {
    "brand": "Honor",
    "model": "Play 20a",
    "ram": 4,
    "storage": 64,
-   "price": 7550,
+   "price": 8099,
    "net": "4G",
    "q": 3,
-   "src": "Smart Shop IT · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 8099,
+   "specs": {
+    "screen": "6.9",
+    "hz": "90",
+    "chip": "Mediatek Helio G81",
+    "batt": "6000",
+    "rear": "13",
+    "front": "5",
+    "os": "15",
+    "fps": "جانبي",
+    "w": "15",
+    "variants": [
+     "4/64",
+     "4/128"
+    ],
+    "res": "720x1600"
+   },
+   "id": "honor-play-20a"
   },
   {
    "brand": "Infinix",
    "model": "Smart 20",
    "ram": 4,
    "storage": 64,
-   "price": 7799,
+   "price": 7399,
    "net": "4G",
    "q": 3,
-   "src": "Aman Stores · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 7399,
+   "specs": {
+    "screen": "6.78",
+    "hz": "120",
+    "chip": "Mediatek Helio G81 Ultimate",
+    "batt": "5200",
+    "rear": "8",
+    "front": "8",
+    "os": "16",
+    "fps": "جانبي",
+    "w": "15",
+    "variants": [
+     "4/64",
+     "4/128"
+    ],
+    "res": "720x1576"
+   },
+   "id": "infinix-smart-20"
   },
   {
    "brand": "Xiaomi",
    "model": "Redmi A7 Pro",
    "ram": 4,
    "storage": 64,
-   "price": 8499,
+   "price": 9660,
    "net": "4G",
    "q": 4,
-   "src": "Aman Stores · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 9660,
+   "specs": {
+    "screen": "6.9",
+    "hz": "120",
+    "chip": "Unisoc T7250",
+    "batt": "6000",
+    "rear": "13",
+    "front": "8",
+    "os": "16",
+    "fps": "جانبي",
+    "w": "15",
+    "variants": [
+     "4/64",
+     "4/128"
+    ],
+    "res": "720x1600"
+   },
+   "id": "xiaomi-redmi-a7-pro"
   },
   {
    "brand": "Honor",
    "model": "X5c Plus",
    "ram": 4,
    "storage": 128,
-   "price": 8499,
+   "price": 6050,
    "net": "4G",
    "q": 4,
-   "src": "Vodafone · PriceTeq"
+   "src": "Bkam",
+   "store": "Raya Shop",
+   "stores": 1,
+   "high": 6050,
+   "specs": {
+    "screen": "6.74",
+    "hz": "90",
+    "chip": "Mediatek Helio G81",
+    "batt": "5260",
+    "rear": "50",
+    "front": "5",
+    "os": "15",
+    "fps": "جانبي",
+    "w": "15",
+    "variants": [
+     "4/64",
+     "4/128",
+     "4/256",
+     "6/256"
+    ],
+    "res": "720x1600"
+   },
+   "id": "honor-x5c-plus"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A07s",
    "ram": 4,
    "storage": 64,
-   "price": 8599,
+   "price": 9270,
    "net": "4G",
    "q": 4,
-   "src": "Elghazawy · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 9270,
+   "specs": {
+    "screen": "6.7",
+    "hz": "90",
+    "chip": "Mediatek Helio G99+",
+    "batt": "5000",
+    "rear": "50",
+    "front": "8",
+    "os": "16",
+    "fps": "جانبي",
+    "w": "25",
+    "variants": [
+     "4/64",
+     "4/128",
+     "6/128"
+    ],
+    "res": "720x1600"
+   },
+   "id": "samsung-galaxy-a07s"
   },
   {
    "brand": "Realme",
    "model": "C100i",
    "ram": 4,
    "storage": 64,
-   "price": 8699,
+   "price": 9499,
    "net": "4G",
    "q": 3,
-   "src": "Technology Valley · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 9499,
+   "specs": {
+    "screen": "6.8",
+    "hz": "120",
+    "chip": "Unisoc T7250",
+    "batt": "7000",
+    "rear": "8",
+    "front": "5",
+    "os": "16",
+    "fps": "جانبي",
+    "w": "15",
+    "variants": [
+     "4/64",
+     "4/128",
+     "6/128",
+     "4/256"
+    ],
+    "res": "720x1570"
+   },
+   "id": "realme-c100i"
   },
   {
    "brand": "Vivo",
    "model": "Y05",
    "ram": 4,
    "storage": 64,
-   "price": 8800,
+   "price": 9880,
    "net": "4G",
    "q": 3,
-   "src": "Aman Stores · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 9880,
+   "specs": {
+    "screen": "6.74",
+    "hz": "120",
+    "chip": "Unisoc T7225 chipset",
+    "batt": "6500",
+    "rear": "8",
+    "front": "5",
+    "os": "16",
+    "fps": "جانبي",
+    "w": "15",
+    "variants": [
+     "4/64"
+    ],
+    "res": "1600×720"
+   },
+   "id": "vivo-y05"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A08",
    "ram": 4,
    "storage": 64,
-   "price": 8999,
+   "price": 9959,
    "net": "4G",
    "q": 5,
-   "src": "Technology Valley · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 9959,
+   "specs": {
+    "screen": "6.7",
+    "hz": "90",
+    "chip": "MediaTek Helio G99",
+    "batt": "6000",
+    "rear": "50",
+    "front": "8",
+    "os": "16",
+    "fps": "جانبي",
+    "w": "25",
+    "res": "720x1600"
+   },
+   "id": "samsung-galaxy-a08"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A07",
    "ram": 4,
    "storage": 64,
-   "price": 9250,
+   "price": 5599,
    "net": "4G",
    "q": 4,
-   "src": "El Avocato · PriceTeq"
+   "src": "Bkam",
+   "store": "Raya Shop",
+   "stores": 1,
+   "high": 5599,
+   "specs": {
+    "screen": "6.7",
+    "hz": "90",
+    "chip": "Mediatek Helio G99",
+    "batt": "5000",
+    "rear": "50",
+    "front": "8",
+    "os": "15",
+    "fps": "جانبي",
+    "w": "25",
+    "variants": [
+     "4/64",
+     "4/128",
+     "6/128",
+     "8/256"
+    ],
+    "res": "720x1600"
+   },
+   "id": "samsung-galaxy-a07"
   },
   {
    "brand": "Tecno",
    "model": "Spark 50",
    "ram": 6,
    "storage": 128,
-   "price": 9299,
+   "price": 10300,
    "net": "4G",
    "q": 5,
-   "src": "Etisalat · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 10300,
+   "specs": {
+    "screen": "6.78",
+    "hz": "120",
+    "rear": "50",
+    "front": "8",
+    "os": "16",
+    "fps": "جانبي",
+    "variants": [
+     "4/128",
+     "6/128",
+     "8/128",
+     "4/256",
+     "8/256"
+    ],
+    "res": "720x1600"
+   },
+   "id": "tecno-spark-50"
   },
   {
    "brand": "Oppo",
    "model": "A6x",
    "ram": 4,
    "storage": 64,
-   "price": 9499,
+   "price": 6999,
    "net": "4G",
    "q": 4,
-   "src": "Elghazawy · PriceTeq"
+   "src": "Bkam",
+   "store": "Jumia Egypt",
+   "stores": 1,
+   "high": 6999,
+   "specs": {
+    "screen": "6.75",
+    "hz": "120",
+    "chip": "Mediatek Dimensity 6300",
+    "batt": "6500",
+    "fps": "جانبي",
+    "front": "5",
+    "os": "15",
+    "rear": "13",
+    "variants": [
+     "4/64",
+     "4/128",
+     "6/128",
+     "6/256"
+    ]
+   },
+   "id": "oppo-a6x"
   },
   {
    "brand": "Infinix",
    "model": "Hot 70",
    "ram": 4,
    "storage": 128,
-   "price": 9899,
+   "price": 9999,
    "net": "4G",
    "q": 5,
-   "src": "Vodafone · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 9999,
+   "specs": {
+    "screen": "6.78",
+    "hz": "120",
+    "chip": "MediaTek Helio G100 Ultimate",
+    "batt": "6000",
+    "rear": "50",
+    "front": "8",
+    "os": "16",
+    "fps": "جانبي",
+    "w": "45",
+    "res": "184x111"
+   },
+   "id": "infinix-hot-70"
   },
   {
    "brand": "Honor",
    "model": "X7e",
-   "ram": 4,
+   "ram": 6,
    "storage": 128,
-   "price": 10999,
+   "price": 0,
    "net": "4G",
    "q": 5,
-   "src": "Smart Shop IT · PriceTeq"
+   "src": "",
+   "store": "",
+   "stores": 0,
+   "high": 0,
+   "specs": {
+    "screen": "6.61",
+    "hz": "120",
+    "chip": "Mediatek Helio G81 Ultra",
+    "batt": "7500",
+    "os": "16",
+    "fps": "جانبي",
+    "w": "45",
+    "variants": [
+     "6/128",
+     "6/256"
+    ],
+    "front": "5",
+    "rear": "50"
+   },
+   "id": "honor-x7e"
   },
   {
    "brand": "Honor",
    "model": "X6e",
    "ram": 4,
    "storage": 128,
-   "price": 10999,
+   "price": 10730,
    "net": "4G",
    "q": 4,
-   "src": "Vodafone · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 10730,
+   "specs": {
+    "screen": "6.61",
+    "hz": "120",
+    "chip": "Mediatek Helio G81 Ultra",
+    "batt": "7500",
+    "os": "16",
+    "fps": "جانبي",
+    "w": "45",
+    "variants": [
+     "4/128",
+     "4/256",
+     "6/256"
+    ],
+    "res": "720x1604",
+    "front": "5",
+    "rear": "50"
+   },
+   "id": "honor-x6e"
   },
   {
    "brand": "Vivo",
    "model": "Y11d",
    "ram": 4,
    "storage": 128,
-   "price": 10699,
+   "price": 12690,
    "net": "4G",
    "q": 4,
-   "src": "Raneen · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 12690,
+   "specs": {
+    "screen": "6.74",
+    "hz": "120",
+    "chip": "Unisoc T7225",
+    "batt": "6500",
+    "rear": "50",
+    "front": "5",
+    "os": "16",
+    "fps": "جانبي",
+    "w": "44",
+    "variants": [
+     "4/64",
+     "4/128",
+     "6/128"
+    ],
+    "res": "720x1600"
+   },
+   "id": "vivo-y11d"
   },
   {
    "brand": "Xiaomi",
    "model": "Redmi 17",
    "ram": 4,
    "storage": 256,
-   "price": 11199,
+   "price": 11399,
    "net": "4G",
    "q": 5,
-   "src": "Aman Stores · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 11399,
+   "specs": {
+    "screen": "6.9",
+    "hz": "120",
+    "chip": "Mediatek Helio G91 Ultra",
+    "batt": "7500",
+    "rear": "50",
+    "front": "8",
+    "os": "16",
+    "fps": "جانبي",
+    "w": "45",
+    "variants": [
+     "4/128",
+     "6/128",
+     "4/256",
+     "6/256"
+    ],
+    "res": "720x1600"
+   },
+   "id": "xiaomi-redmi-17"
   },
   {
    "brand": "Xiaomi",
    "model": "Redmi 15c",
    "ram": 6,
    "storage": 128,
-   "price": 11999,
+   "price": 6999,
    "net": "4G",
    "q": 5,
-   "src": "iMedia · PriceTeq"
+   "src": "Bkam",
+   "store": "Elghazawy",
+   "stores": 1,
+   "high": 6999,
+   "specs": {
+    "screen": "6.9",
+    "hz": "120",
+    "chip": "Mediatek Helio G81 Ultra",
+    "batt": "6000",
+    "rear": "50",
+    "front": "8",
+    "os": "15",
+    "fps": "جانبي",
+    "w": "33",
+    "res": "720x1600"
+   },
+   "id": "xiaomi-redmi-15c"
   },
   {
    "brand": "Realme",
    "model": "C100x",
    "ram": 6,
    "storage": 128,
-   "price": 12222,
+   "price": 12300,
    "net": "4G",
    "q": 5,
-   "src": "Raneen · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 12300,
+   "specs": {
+    "screen": "6.8",
+    "hz": "120",
+    "chip": "Unisoc T7250",
+    "batt": "8000",
+    "os": "16",
+    "fps": "جانبي",
+    "w": "45",
+    "res": "720x1570",
+    "front": "5",
+    "rear": "50",
+    "variants": [
+     "4/64",
+     "4/128",
+     "6/128",
+     "4/256",
+     "6/256"
+    ]
+   },
+   "id": "realme-c100x"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A17",
    "ram": 4,
    "storage": 128,
-   "price": 12499,
+   "price": 8600,
    "net": "4G",
    "q": 6,
-   "src": "Raya Shop · PriceTeq"
+   "src": "Bkam",
+   "store": "Elghazawy",
+   "stores": 1,
+   "high": 8600,
+   "specs": {
+    "screen": "6.7",
+    "hz": "90",
+    "chip": "MediaTek Helio G99",
+    "batt": "5000",
+    "rear": "50",
+    "front": "13",
+    "os": "15",
+    "fps": "جانبي",
+    "w": "25",
+    "variants": [
+     "4/128",
+     "6/128",
+     "8/128",
+     "4/256",
+     "8/256"
+    ],
+    "res": "1080x2340"
+   },
+   "id": "samsung-galaxy-a17"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A18",
    "ram": 4,
    "storage": 128,
-   "price": 12650,
+   "price": 12895,
    "net": "4G",
    "q": 6,
-   "src": "El Avocato · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 12895,
+   "specs": {
+    "screen": "6.7",
+    "hz": "90",
+    "chip": "Exynos 1610",
+    "batt": "5000",
+    "os": "17",
+    "fps": "جانبي",
+    "w": "25",
+    "variants": [
+     "4/64",
+     "4/128",
+     "6/128",
+     "8/128",
+     "4/256",
+     "8/256"
+    ],
+    "res": "1080x2340",
+    "front": "13",
+    "rear": "50"
+   },
+   "id": "samsung-galaxy-a18"
   },
   {
    "brand": "Oppo",
    "model": "A6",
    "ram": 4,
    "storage": 128,
-   "price": 12790,
+   "price": 8975,
    "net": "4G",
    "q": 6,
-   "src": "Aman Stores · PriceTeq"
+   "src": "Bkam",
+   "store": "Jumia Egypt",
+   "stores": 1,
+   "high": 8975,
+   "specs": {
+    "screen": "6.75",
+    "hz": "120",
+    "chip": "Qualcomm SM6225 Snapdragon 685",
+    "batt": "7000",
+    "os": "15",
+    "fps": "جانبي",
+    "w": "45",
+    "res": "720x1570",
+    "front": "8",
+    "rear": "50",
+    "variants": [
+     "4/128",
+     "6/128",
+     "8/128",
+     "4/256",
+     "6/256",
+     "8/256"
+    ]
+   },
+   "id": "oppo-a6"
   },
   {
    "brand": "Vivo",
    "model": "Y21",
    "ram": 4,
    "storage": 128,
-   "price": 12850,
+   "price": 0,
    "net": "4G",
    "q": 4,
-   "src": "Etisalat · PriceTeq"
+   "src": "",
+   "store": "",
+   "stores": 0,
+   "high": 0,
+   "specs": {
+    "screen": "6.51",
+    "chip": "Mediatek MT6765 Helio P35",
+    "batt": "5000",
+    "os": "11",
+    "fps": "جانبي",
+    "w": "18",
+    "variants": [
+     "4/64",
+     "4/128"
+    ],
+    "res": "720x1600",
+    "front": "8",
+    "rear": "13",
+    "hz": ""
+   },
+   "id": "vivo-y21"
   },
   {
    "brand": "Vivo",
    "model": "Y31d",
    "ram": 6,
    "storage": 128,
-   "price": 13950,
+   "price": 12400,
    "net": "4G",
    "q": 5,
-   "src": "Raneen · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 12400,
+   "specs": {
+    "screen": "6.75",
+    "hz": "120",
+    "chip": "Qualcomm SM6225-AF Snapdragon 6s 4G Gen 2",
+    "batt": "7200",
+    "os": "16",
+    "fps": "جانبي",
+    "w": "44",
+    "front": "8",
+    "rear": "50",
+    "variants": [
+     "6/128",
+     "8/128",
+     "6/256",
+     "8/256"
+    ]
+   },
+   "id": "vivo-y31d"
   },
   {
    "brand": "Realme",
    "model": "C100",
    "ram": 6,
    "storage": 128,
-   "price": 14299,
+   "price": 14250,
    "net": "4G",
    "q": 5,
-   "src": "Sharaf DG · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 14250,
+   "specs": {
+    "screen": "6.8",
+    "hz": "120",
+    "chip": "Mediatek Helio G92 Max",
+    "batt": "8000",
+    "rear": "50",
+    "front": "8",
+    "os": "16",
+    "fps": "جانبي",
+    "w": "45",
+    "variants": [
+     "6/128",
+     "8/128",
+     "8/256"
+    ],
+    "res": "720x1570"
+   },
+   "id": "realme-c100"
   },
   {
    "brand": "Infinix",
    "model": "Note Edge",
    "ram": 8,
    "storage": 256,
-   "price": 14499,
+   "price": 14990,
    "net": "5G",
    "q": 7,
-   "src": "Elghazawy · PriceTeq"
+   "src": "Bkam",
+   "store": "Elghazawy",
+   "stores": 1,
+   "high": 14990,
+   "specs": {
+    "screen": "6.78",
+    "hz": "120",
+    "chip": "Mediatek Dimensity 7100",
+    "batt": "6500",
+    "os": "16",
+    "fps": "تحت الشاشة",
+    "w": "45",
+    "variants": [
+     "8/128",
+     "8/256"
+    ],
+    "res": "1208x2644",
+    "front": "13",
+    "rear": "50"
+   },
+   "id": "infinix-note-edge"
   },
   {
    "brand": "Realme",
    "model": "C85",
    "ram": 8,
    "storage": 256,
-   "price": 14600,
+   "price": 14920,
    "net": "4G",
    "q": 6,
-   "src": "El Avocato · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 14920,
+   "specs": {
+    "screen": "6.8",
+    "hz": "144",
+    "chip": "Qualcomm SM6225 Snapdragon 685",
+    "batt": "7000",
+    "os": "15",
+    "fps": "جانبي",
+    "w": "45",
+    "res": "720x1570",
+    "front": "8",
+    "rear": "50",
+    "variants": [
+     "6/128",
+     "8/128",
+     "8/256"
+    ]
+   },
+   "id": "realme-c85"
   },
   {
    "brand": "Xiaomi",
    "model": "Redmi Note 17",
    "ram": 6,
    "storage": 256,
-   "price": 15000,
+   "price": 16195,
    "net": "4G",
    "q": 7,
-   "src": "El Avocato · PriceTeq"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 16195,
+   "specs": {
+    "screen": "6.99",
+    "hz": "120",
+    "chip": "Qualcomm SM4450-AF Snapdragon 4 Gen 4",
+    "batt": "7700",
+    "rear": "50",
+    "front": "16",
+    "os": "16",
+    "fps": "تحت الشاشة",
+    "w": "45",
+    "res": "1080x2396",
+    "variants": [
+     "6/128",
+     "6/256",
+     "8/256"
+    ]
+   },
+   "id": "xiaomi-redmi-note-17"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A17 5G",
    "ram": 8,
    "storage": 256,
-   "price": 17299,
+   "price": 13999,
    "net": "5G",
    "q": 7,
-   "src": "Pricelens"
+   "src": "Bkam",
+   "store": "Noon Egypt",
+   "stores": 1,
+   "high": 13999,
+   "specs": {
+    "chip": "Exynos 1330",
+    "screen": "6.7",
+    "hz": "90",
+    "res": "",
+    "rear": "50,5,2",
+    "front": "13",
+    "fps": "جانبي",
+    "batt": "5000",
+    "os": "15",
+    "variants": [
+     "4/128",
+     "6/128",
+     "8/128",
+     "4/256",
+     "8/256"
+    ]
+   },
+   "id": "samsung-galaxy-a17-5g"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A27",
    "ram": 8,
    "storage": 128,
-   "price": 17699,
+   "price": 18570,
    "net": "5G",
    "q": 7,
-   "src": "Pricelens"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 18570,
+   "specs": {
+    "screen": "6.7",
+    "hz": "120",
+    "chip": "Snapdragon 6 Gen 3",
+    "batt": "5000",
+    "rear": "50",
+    "front": "12",
+    "os": "16",
+    "fps": "جانبي",
+    "w": "25",
+    "res": "1080x2340"
+   },
+   "id": "samsung-galaxy-a27"
   },
   {
    "brand": "Xiaomi",
    "model": "Redmi Note 15 Pro",
    "ram": 8,
    "storage": 256,
-   "price": 21496,
+   "price": 16999,
    "net": "5G",
    "q": 8,
-   "src": "Faselly"
+   "src": "Bkam",
+   "store": "Noon Egypt",
+   "stores": 1,
+   "high": 16999,
+   "specs": {
+    "screen": "6.83",
+    "hz": "120",
+    "chip": "Mediatek Dimensity 7400 Ultra",
+    "batt": "6580",
+    "os": "15",
+    "fps": "تحت الشاشة",
+    "w": "45",
+    "variants": [
+     "8/128",
+     "8/256",
+     "12/256",
+     "8/512",
+     "12/512"
+    ],
+    "res": "1280x2772",
+    "front": "20",
+    "rear": "200"
+   },
+   "id": "xiaomi-redmi-note-15-pro"
   },
   {
    "brand": "Honor",
    "model": "600 Lite",
    "ram": 8,
    "storage": 256,
-   "price": 21990,
+   "price": 22999,
    "net": "5G",
    "q": 7,
-   "src": "Faselly"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 22999,
+   "specs": {
+    "screen": "6.6",
+    "hz": "120",
+    "chip": "Mediatek Dimensity 7100 Elite",
+    "batt": "6520",
+    "rear": "108",
+    "front": "16",
+    "os": "16",
+    "fps": "تحت الشاشة",
+    "w": "45",
+    "variants": [
+     "8/128",
+     "8/256",
+     "12/256"
+    ],
+    "res": "1200x2600"
+   },
+   "id": "honor-600-lite"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A56",
    "ram": 8,
    "storage": 256,
-   "price": 21999,
+   "price": 22199,
    "net": "5G",
    "q": 8,
-   "src": "Faselly"
+   "src": "Bkam",
+   "store": "Noon Egypt",
+   "stores": 1,
+   "high": 22199,
+   "specs": {
+    "screen": "6.7",
+    "hz": "120",
+    "chip": "Exynos 1580",
+    "batt": "5000",
+    "rear": "50",
+    "front": "12",
+    "os": "15",
+    "fps": "تحت الشاشة",
+    "w": "45",
+    "variants": [
+     "6/128",
+     "8/128",
+     "6/256",
+     "8/256",
+     "12/256"
+    ],
+    "res": "1080x2340"
+   },
+   "id": "samsung-galaxy-a56"
   },
   {
    "brand": "Honor",
    "model": "X9d",
    "ram": 8,
    "storage": 256,
-   "price": 22499,
+   "price": 22399,
    "net": "5G",
    "q": 8,
-   "src": "Faselly"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 22399,
+   "specs": {
+    "screen": "6.79",
+    "hz": "120",
+    "chip": "Qualcomm Snapdragon 6 Gen 4",
+    "rear": "108",
+    "os": "15",
+    "fps": "تحت الشاشة",
+    "w": "66",
+    "variants": [
+     "8/256",
+     "12/256",
+     "12/512"
+    ],
+    "res": "1200x2640",
+    "batt": "8300",
+    "front": "16"
+   },
+   "id": "honor-x9d"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A37",
    "ram": 8,
    "storage": 256,
-   "price": 22499,
+   "price": 34000,
    "net": "5G",
    "q": 8,
-   "src": "Faselly"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 34000,
+   "specs": {
+    "screen": "6.7",
+    "hz": "120",
+    "chip": "Exynos 1480",
+    "batt": "5000",
+    "rear": "50",
+    "front": "12",
+    "os": "16",
+    "fps": "تحت الشاشة",
+    "w": "45",
+    "variants": [
+     "6/128",
+     "8/128",
+     "8/256",
+     "12/256"
+    ],
+    "res": "1080x2340"
+   },
+   "id": "samsung-galaxy-a37"
   },
   {
    "brand": "Vivo",
    "model": "V70 FE",
    "ram": 8,
    "storage": 256,
-   "price": 22990,
+   "price": 26956,
    "net": "5G",
    "q": 8,
-   "src": "Faselly"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 26956,
+   "specs": {
+    "screen": "6.83",
+    "hz": "120",
+    "chip": "Mediatek Dimensity 7360 Turbo",
+    "batt": "7000",
+    "rear": "200",
+    "os": "16",
+    "fps": "تحت الشاشة",
+    "w": "90",
+    "res": "1260x2800",
+    "front": "32,50",
+    "variants": [
+     "8/128",
+     "8/256",
+     "12/256",
+     "8/512"
+    ]
+   },
+   "id": "vivo-v70-fe"
   },
   {
    "brand": "Oppo",
    "model": "Reno 15f",
    "ram": 8,
    "storage": 256,
-   "price": 22999,
+   "price": 22049,
    "net": "5G",
    "q": 8,
-   "src": "Faselly"
+   "src": "Bkam",
+   "store": "Riz Shop",
+   "stores": 1,
+   "high": 22049,
+   "specs": {
+    "screen": "6.57",
+    "hz": "120",
+    "chip": "Qualcomm SM6450 Snapdragon 6 Gen 1",
+    "batt": "7000",
+    "rear": "50",
+    "front": "50",
+    "os": "16",
+    "fps": "تحت الشاشة",
+    "w": "80",
+    "variants": [
+     "8/128",
+     "8/256",
+     "12/256",
+     "12/512"
+    ],
+    "res": "1080x2372"
+   },
+   "id": "oppo-reno-15f"
   },
   {
    "brand": "Infinix",
    "model": "Note 60 Pro",
    "ram": 12,
    "storage": 256,
-   "price": 27499,
+   "price": 24999,
    "net": "5G",
    "q": 8,
-   "src": "Faselly"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 24999,
+   "specs": {
+    "screen": "6.78",
+    "hz": "144",
+    "chip": "Qualcomm SM7635-AC Snapdragon 7s Gen 4",
+    "batt": "6000",
+    "rear": "50",
+    "os": "16",
+    "fps": "تحت الشاشة",
+    "w": "90",
+    "variants": [
+     "8/128",
+     "8/256",
+     "12/256"
+    ],
+    "front": "13"
+   },
+   "id": "infinix-note-60-pro"
   },
   {
    "brand": "Realme",
    "model": "16 Pro",
    "ram": 8,
    "storage": 256,
-   "price": 27999,
+   "price": 0,
    "net": "5G",
    "q": 8,
-   "src": "Faselly"
+   "src": "",
+   "store": "",
+   "stores": 0,
+   "high": 0,
+   "specs": {
+    "screen": "6.78",
+    "hz": "144",
+    "chip": "Mediatek Dimensity 7300 Max",
+    "batt": "7000",
+    "os": "16",
+    "fps": "تحت الشاشة",
+    "w": "80",
+    "variants": [
+     "8/128",
+     "8/256",
+     "12/256",
+     "8/512"
+    ],
+    "res": "1272x2772",
+    "front": "50",
+    "rear": "200"
+   },
+   "id": "realme-16-pro"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A57",
    "ram": 8,
    "storage": 256,
-   "price": 25460,
+   "price": 27490,
    "net": "5G",
    "q": 9,
-   "src": "Faselly"
+   "src": "Bkam",
+   "store": "Raya Shop",
+   "stores": 1,
+   "high": 27490,
+   "specs": {
+    "screen": "6.7",
+    "hz": "120",
+    "chip": "Exynos 1680",
+    "batt": "5000",
+    "rear": "50",
+    "front": "12",
+    "os": "16",
+    "fps": "تحت الشاشة",
+    "w": "45",
+    "res": "1080×2340"
+   },
+   "id": "samsung-galaxy-a57"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy S26 Ultra",
    "ram": 12,
    "storage": 256,
-   "price": 70750,
+   "price": 77100,
    "net": "5G",
    "q": 10,
-   "src": "Jumia · ضمان محلي · Arkhas Feen ٢٩ نوفمبر"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 77100,
+   "specs": {
+    "screen": "6.9",
+    "hz": "120",
+    "chip": "Qualcomm SM8850-1-AD Snapdragon 8 Elite Gen 5",
+    "batt": "5000",
+    "rear": "200",
+    "os": "16",
+    "fps": "تحت الشاشة",
+    "w": "60",
+    "variants": [
+     "12/256",
+     "12/512"
+    ],
+    "res": "1440x3120",
+    "front": "12"
+   },
+   "id": "samsung-galaxy-s26-ultra"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy S26 FE",
    "ram": 8,
    "storage": 256,
-   "price": 42999,
+   "price": 44999,
    "net": "5G",
    "q": 9,
-   "src": "Raya · Prices Tracker"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 44999,
+   "specs": {
+    "screen": "6.7",
+    "hz": "120",
+    "chip": "Exynos 2500",
+    "batt": "4900",
+    "front": "12",
+    "os": "17",
+    "fps": "تحت الشاشة",
+    "w": "45",
+    "variants": [
+     "8/128",
+     "8/256",
+     "8/512"
+    ],
+    "res": "1080x2340",
+    "rear": "50"
+   },
+   "id": "samsung-galaxy-s26-fe"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy S25 Ultra",
    "ram": 12,
    "storage": 256,
-   "price": 43800,
+   "price": 62900,
    "net": "5G",
    "q": 10,
-   "src": "Al Sheikh Stores · مستورد بدون ضمان الوكيل · Arkhas Feen ٢٨ نوفمبر"
+   "src": "Bkam",
+   "store": "Jumia Egypt",
+   "stores": 1,
+   "high": 62900,
+   "specs": {
+    "screen": "6.9",
+    "hz": "120",
+    "chip": "Qualcomm SM8750-AB Snapdragon 8 Elite",
+    "batt": "5000",
+    "rear": "200",
+    "front": "12",
+    "os": "15",
+    "fps": "تحت الشاشة",
+    "w": "45",
+    "variants": [
+     "12/256",
+     "12/512"
+    ],
+    "res": "1440x3120"
+   },
+   "id": "samsung-galaxy-s25-ultra"
   },
   {
    "brand": "Apple",
    "model": "iPhone 17 (مستورد بدون ضمان الوكيل)",
    "ram": 8,
    "storage": 256,
-   "price": 52999,
+   "price": 47300,
    "net": "5G",
    "q": 9,
-   "src": "Ennap · مستورد بدون ضمان الوكيل · الوكيل 66,999 · Arkhas Feen ٢٨ نوفمبر"
+   "src": "Bkam",
+   "store": "Raya Shop",
+   "stores": 1,
+   "high": 47300,
+   "specs": {
+    "screen": "6.3",
+    "hz": "120",
+    "chip": "Apple A19",
+    "batt": "3692",
+    "w": "40",
+    "res": "1206x2622",
+    "front": "18",
+    "rear": "48",
+    "variants": [
+     "8/256",
+     "8/512"
+    ],
+    "fps": "Face ID"
+   },
+   "id": "apple-iphone-17"
   },
   {
    "brand": "Apple",
    "model": "iPhone 17 Pro",
    "ram": 12,
    "storage": 256,
-   "price": 59999,
+   "price": 47300,
    "net": "5G",
    "q": 10,
-   "src": "Al Sheikh Stores · مستورد بدون ضمان الوكيل · Arkhas Feen ٢٨ نوفمبر"
+   "src": "Bkam",
+   "store": "Raya Shop",
+   "stores": 1,
+   "high": 47300,
+   "specs": {
+    "screen": "6.3",
+    "hz": "120",
+    "chip": "Apple A19 Pro",
+    "batt": "3998",
+    "rear": "48",
+    "front": "18",
+    "w": "25",
+    "variants": [
+     "12/256",
+     "12/512"
+    ],
+    "res": "1206x2622",
+    "fps": "Face ID"
+   },
+   "id": "apple-iphone-17-pro"
   },
   {
    "brand": "Apple",
    "model": "iPhone 17 Pro Max",
    "ram": 12,
    "storage": 256,
-   "price": 62250,
+   "price": 47300,
    "net": "5G",
    "q": 10,
-   "src": "Al Sheikh Stores · مستورد بدون ضمان الوكيل · Arkhas Feen ٢٨ نوفمبر"
+   "src": "Bkam",
+   "store": "Raya Shop",
+   "stores": 1,
+   "high": 47300,
+   "specs": {
+    "screen": "6.9",
+    "hz": "120",
+    "chip": "Apple A19 Pro",
+    "batt": "4823",
+    "rear": "48",
+    "w": "40",
+    "variants": [
+     "12/256",
+     "12/512"
+    ],
+    "res": "1320x2868",
+    "front": "18",
+    "fps": "Face ID"
+   },
+   "id": "apple-iphone-17-pro-max"
   },
   {
    "brand": "Apple",
    "model": "iPhone 18 Pro",
    "ram": 12,
    "storage": 256,
-   "price": 71000,
+   "price": 121888,
    "net": "5G",
    "q": 10,
-   "src": "Al Sheikh Stores · مستورد بدون ضمان الوكيل · Arkhas Feen ٢٨ نوفمبر"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 121888,
+   "specs": {
+    "screen": "6.3",
+    "hz": "120",
+    "chip": "Apple A20 Pro",
+    "batt": "4056",
+    "front": "18",
+    "w": "60",
+    "variants": [
+     "12/256",
+     "12/512"
+    ],
+    "res": "1206x2622",
+    "rear": "48",
+    "fps": "Face ID"
+   },
+   "id": "apple-iphone-18-pro"
   },
   {
    "brand": "Apple",
    "model": "iPhone 18 Pro Max",
    "ram": 12,
    "storage": 256,
-   "price": 77000,
+   "price": 121888,
    "net": "5G",
    "q": 10,
-   "src": "Al Sheikh Stores · مستورد بدون ضمان الوكيل · Arkhas Feen ٢٨ نوفمبر"
+   "src": "Jumia",
+   "store": "Jumia",
+   "stores": 1,
+   "high": 121888,
+   "specs": {
+    "screen": "6.9",
+    "hz": "120",
+    "batt": "5391",
+    "w": "60",
+    "res": "1320x2868",
+    "chip": "Apple A20 Pro",
+    "front": "18",
+    "rear": "48",
+    "variants": [
+     "12/256",
+     "12/512"
+    ],
+    "fps": "Face ID"
+   },
+   "id": "apple-iphone-18-pro-max"
   }
  ]
 }
