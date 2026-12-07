@@ -1,6 +1,6 @@
 {
- "versionCode": 6,
- "versionName": "2.1",
- "apk": "https://github.com/rafiq-almuslim-app/qabl-ma-tishtri/releases/latest/download/qabl-ma-tishtri.apk",
- "notes": "إصلاح التثبيت على أندرويد 14 (resources.arsc) + نفس التصميم والصور"
+ "versionCode": 5,
+ "versionName": "2.3.0",
+ "apk": "https://github.com/rafiq-almuslim-app/qabl-ma-tishtri/releases/latest/download/qabl-ma-tishtri-v2.apk",
+ "notes": "اصلاح: المواصفات الكاملة والصورة في صفحة التفاصيل، وتحديث الأسعار شغال من النت"
 }
