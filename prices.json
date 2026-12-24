@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-23",
+ "asof": "2026-12-24",
  "phones": [
   {
    "brand": "Itel",
@@ -31,7 +31,9 @@
     ],
     "res": "720x1612"
    },
-   "id": "itel-a100c"
+   "id": "itel-a100c",
+   "price_changed_at": "2026-12-07",
+   "last_verified_at": null
   },
   {
    "brand": "Tecno",
@@ -61,7 +63,9 @@
     ],
     "res": "720x1600"
    },
-   "id": "tecno-spark-go-3"
+   "id": "tecno-spark-go-3",
+   "price_changed_at": "2026-12-09",
+   "last_verified_at": null
   },
   {
    "brand": "Honor",
@@ -87,7 +91,9 @@
     "w": "10",
     "res": "720×1600"
    },
-   "id": "honor-choice-t10"
+   "id": "honor-choice-t10",
+   "price_changed_at": "2026-12-09",
+   "last_verified_at": null
   },
   {
    "brand": "Xiaomi",
@@ -116,7 +122,9 @@
     ],
     "res": "720x1640"
    },
-   "id": "xiaomi-redmi-a7"
+   "id": "xiaomi-redmi-a7",
+   "price_changed_at": "2026-12-21",
+   "last_verified_at": null
   },
   {
    "brand": "Honor",
@@ -146,7 +154,9 @@
     ],
     "res": "720x1600"
    },
-   "id": "honor-play-20a"
+   "id": "honor-play-20a",
+   "price_changed_at": "2026-12-19",
+   "last_verified_at": null
   },
   {
    "brand": "Infinix",
@@ -176,7 +186,9 @@
     ],
     "res": "720x1576"
    },
-   "id": "infinix-smart-20"
+   "id": "infinix-smart-20",
+   "price_changed_at": "2026-12-14",
+   "last_verified_at": null
   },
   {
    "brand": "Xiaomi",
@@ -206,20 +218,22 @@
     ],
     "res": "720x1600"
    },
-   "id": "xiaomi-redmi-a7-pro"
+   "id": "xiaomi-redmi-a7-pro",
+   "price_changed_at": "2026-12-23",
+   "last_verified_at": null
   },
   {
    "brand": "Honor",
    "model": "X5c Plus",
    "ram": 4,
    "storage": 128,
-   "price": 6050,
+   "price": 8999,
    "net": "4G",
    "q": 4,
    "src": "Bkam",
-   "store": "Raya Shop",
-   "stores": 1,
-   "high": 6050,
+   "store": "Raya Shop Egypt",
+   "stores": 10,
+   "high": 9250,
    "specs": {
     "screen": "6.74",
     "hz": "90",
@@ -238,20 +252,24 @@
     ],
     "res": "720x1600"
    },
-   "id": "honor-x5c-plus"
+   "id": "honor-x5c-plus",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 8650,
+   "cheapStore": "East Asia Egypt"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A07s",
    "ram": 4,
    "storage": 64,
-   "price": 8599,
+   "price": 9099,
    "net": "4G",
    "q": 4,
    "src": "PriceTeq",
-   "store": "Kimo Store Egypt",
+   "store": "B.TECH Egypt",
    "stores": 20,
-   "high": 10242,
+   "high": 9920,
    "specs": {
     "screen": "6.7",
     "hz": "90",
@@ -269,20 +287,24 @@
     ],
     "res": "720x1600"
    },
-   "id": "samsung-galaxy-a07s"
+   "id": "samsung-galaxy-a07s",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 8599,
+   "cheapStore": "Kimo Store Egypt"
   },
   {
    "brand": "Realme",
    "model": "C100i",
    "ram": 4,
    "storage": 64,
-   "price": 8575,
+   "price": 9292,
    "net": "4G",
    "q": 3,
    "src": "PriceTeq",
-   "store": "Technology Valley Egypt",
-   "stores": 15,
-   "high": 12055,
+   "store": "Aman Stores Egypt",
+   "stores": 14,
+   "high": 10050,
    "specs": {
     "screen": "6.8",
     "hz": "120",
@@ -301,7 +323,11 @@
     ],
     "res": "720x1570"
    },
-   "id": "realme-c100i"
+   "id": "realme-c100i",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 8575,
+   "cheapStore": "Technology Valley Egypt"
   },
   {
    "brand": "Vivo",
@@ -330,20 +356,22 @@
     ],
     "res": "1600×720"
    },
-   "id": "vivo-y05"
+   "id": "vivo-y05",
+   "price_changed_at": "2026-12-19",
+   "last_verified_at": null
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A08",
    "ram": 4,
    "storage": 64,
-   "price": 8999,
+   "price": 9599,
    "net": "4G",
    "q": 5,
    "src": "PriceTeq",
-   "store": "Raneen Egypt",
-   "stores": 20,
-   "high": 10645,
+   "store": "Ehab Center Egypt",
+   "stores": 21,
+   "high": 11111,
    "specs": {
     "screen": "6.7",
     "hz": "90",
@@ -356,20 +384,24 @@
     "w": "25",
     "res": "720x1600"
    },
-   "id": "samsung-galaxy-a08"
+   "id": "samsung-galaxy-a08",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 8999,
+   "cheapStore": "Raneen Egypt"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A07",
    "ram": 4,
    "storage": 64,
-   "price": 5599,
+   "price": 9474,
    "net": "4G",
    "q": 4,
    "src": "Bkam",
-   "store": "Raya Shop",
-   "stores": 1,
-   "high": 5599,
+   "store": "El Avocato Mobile Egypt",
+   "stores": 6,
+   "high": 9700,
    "specs": {
     "screen": "6.7",
     "hz": "90",
@@ -388,7 +420,11 @@
     ],
     "res": "720x1600"
    },
-   "id": "samsung-galaxy-a07"
+   "id": "samsung-galaxy-a07",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 8999,
+   "cheapStore": "Elghazawy Egypt"
   },
   {
    "brand": "Tecno",
@@ -418,20 +454,22 @@
     ],
     "res": "720x1600"
    },
-   "id": "tecno-spark-50"
+   "id": "tecno-spark-50",
+   "price_changed_at": "2026-12-09",
+   "last_verified_at": null
   },
   {
    "brand": "Oppo",
    "model": "A6x",
    "ram": 4,
    "storage": 64,
-   "price": 6999,
+   "price": 9999,
    "net": "4G",
    "q": 4,
    "src": "Bkam",
-   "store": "Jumia Egypt",
-   "stores": 1,
-   "high": 6999,
+   "store": "Ehab Center Egypt",
+   "stores": 10,
+   "high": 10999,
    "specs": {
     "screen": "6.75",
     "hz": "120",
@@ -448,20 +486,24 @@
      "6/256"
     ]
    },
-   "id": "oppo-a6x"
+   "id": "oppo-a6x",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 9499,
+   "cheapStore": "Elghazawy Egypt"
   },
   {
    "brand": "Infinix",
    "model": "Hot 70",
    "ram": 4,
    "storage": 128,
-   "price": 9900,
+   "price": 10527,
    "net": "4G",
    "q": 5,
    "src": "PriceTeq",
-   "store": "El Avocato Mobile Egypt",
-   "stores": 14,
-   "high": 14981,
+   "store": "Sharaf DG Egypt",
+   "stores": 12,
+   "high": 13489,
    "specs": {
     "screen": "6.78",
     "hz": "120",
@@ -474,19 +516,23 @@
     "w": "45",
     "res": "184x111"
    },
-   "id": "infinix-hot-70"
+   "id": "infinix-hot-70",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 9900,
+   "cheapStore": "El Avocato Mobile Egypt"
   },
   {
    "brand": "Honor",
    "model": "X7e",
    "ram": 6,
    "storage": 128,
-   "price": 12699,
+   "price": 13299,
    "net": "4G",
    "q": 5,
    "src": "PriceTeq",
-   "store": "Aman Stores Egypt",
-   "stores": 14,
+   "store": "2B Egypt",
+   "stores": 13,
    "high": 14519,
    "specs": {
     "screen": "6.61",
@@ -503,19 +549,23 @@
     "front": "5",
     "rear": "50"
    },
-   "id": "honor-x7e"
+   "id": "honor-x7e",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 12599,
+   "cheapStore": "Aman Stores Egypt"
   },
   {
    "brand": "Honor",
    "model": "X6e",
    "ram": 4,
    "storage": 128,
-   "price": 10600,
+   "price": 11500,
    "net": "4G",
    "q": 4,
    "src": "PriceTeq",
-   "store": "Raneen Egypt",
-   "stores": 13,
+   "store": "Elshennawy Stores Egypt",
+   "stores": 11,
    "high": 12985,
    "specs": {
     "screen": "6.61",
@@ -534,7 +584,11 @@
     "front": "5",
     "rear": "50"
    },
-   "id": "honor-x6e"
+   "id": "honor-x6e",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 10599,
+   "cheapStore": "Raneen Egypt"
   },
   {
    "brand": "Vivo",
@@ -565,20 +619,22 @@
     ],
     "res": "720x1600"
    },
-   "id": "vivo-y11d"
+   "id": "vivo-y11d",
+   "price_changed_at": "2026-12-21",
+   "last_verified_at": null
   },
   {
    "brand": "Xiaomi",
    "model": "Redmi 17",
    "ram": 4,
    "storage": 256,
-   "price": 11499,
+   "price": 12449,
    "net": "4G",
    "q": 5,
    "src": "PriceTeq",
-   "store": "Kimo Store Egypt",
-   "stores": 11,
-   "high": 14999,
+   "store": "2B Egypt",
+   "stores": 10,
+   "high": 14555,
    "specs": {
     "screen": "6.9",
     "hz": "120",
@@ -597,20 +653,24 @@
     ],
     "res": "720x1600"
    },
-   "id": "xiaomi-redmi-17"
+   "id": "xiaomi-redmi-17",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 11499,
+   "cheapStore": "Kimo Store Egypt"
   },
   {
    "brand": "Xiaomi",
    "model": "Redmi 15c",
    "ram": 6,
    "storage": 128,
-   "price": 6999,
+   "price": 11999,
    "net": "4G",
    "q": 5,
    "src": "Bkam",
-   "store": "Elghazawy",
-   "stores": 1,
-   "high": 6999,
+   "store": "iMedia Stores Egypt",
+   "stores": 5,
+   "high": 12700,
    "specs": {
     "screen": "6.9",
     "hz": "120",
@@ -623,20 +683,24 @@
     "w": "33",
     "res": "720x1600"
    },
-   "id": "xiaomi-redmi-15c"
+   "id": "xiaomi-redmi-15c",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 11755,
+   "cheapStore": "Mobile Masr Egypt"
   },
   {
    "brand": "Realme",
    "model": "C100x",
    "ram": 6,
    "storage": 128,
-   "price": 12100,
+   "price": 12499,
    "net": "4G",
    "q": 5,
    "src": "PriceTeq",
-   "store": "Kimo Store Egypt",
-   "stores": 13,
-   "high": 13634,
+   "store": "Raya Shop Egypt",
+   "stores": 12,
+   "high": 13200,
    "specs": {
     "screen": "6.8",
     "hz": "120",
@@ -656,20 +720,24 @@
      "6/256"
     ]
    },
-   "id": "realme-c100x"
+   "id": "realme-c100x",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 12100,
+   "cheapStore": "Kimo Store Egypt"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A17",
    "ram": 4,
    "storage": 128,
-   "price": 8600,
+   "price": 13477,
    "net": "4G",
    "q": 6,
    "src": "Bkam",
-   "store": "Elghazawy",
-   "stores": 1,
-   "high": 8600,
+   "store": "Kimo Store Egypt",
+   "stores": 4,
+   "high": 14100,
    "specs": {
     "screen": "6.7",
     "hz": "90",
@@ -689,20 +757,24 @@
     ],
     "res": "1080x2340"
    },
-   "id": "samsung-galaxy-a17"
+   "id": "samsung-galaxy-a17",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 12499,
+   "cheapStore": "Raya Shop Egypt"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A18",
    "ram": 4,
    "storage": 128,
-   "price": 13200,
+   "price": 13649,
    "net": "4G",
    "q": 6,
    "src": "PriceTeq",
-   "store": "El Avocato Mobile Egypt",
-   "stores": 21,
-   "high": 14999,
+   "store": "Sharaf DG Egypt",
+   "stores": 20,
+   "high": 15235,
    "specs": {
     "screen": "6.7",
     "hz": "90",
@@ -723,20 +795,24 @@
     "front": "13",
     "rear": "50"
    },
-   "id": "samsung-galaxy-a18"
+   "id": "samsung-galaxy-a18",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 12999,
+   "cheapStore": "Raneen Egypt"
   },
   {
    "brand": "Oppo",
    "model": "A6",
    "ram": 4,
    "storage": 128,
-   "price": 8975,
+   "price": 13899,
    "net": "4G",
    "q": 6,
    "src": "Bkam",
-   "store": "Jumia Egypt",
-   "stores": 1,
-   "high": 8975,
+   "store": "Sharaf DG Egypt",
+   "stores": 14,
+   "high": 14999,
    "specs": {
     "screen": "6.75",
     "hz": "120",
@@ -757,7 +833,11 @@
      "8/256"
     ]
    },
-   "id": "oppo-a6"
+   "id": "oppo-a6",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 12400,
+   "cheapStore": "Shiko Store Egypt"
   },
   {
    "brand": "Vivo",
@@ -786,20 +866,22 @@
     "rear": "13",
     "hz": ""
    },
-   "id": "vivo-y21"
+   "id": "vivo-y21",
+   "price_changed_at": "2026-12-19",
+   "last_verified_at": null
   },
   {
    "brand": "Vivo",
    "model": "Y31d",
    "ram": 6,
    "storage": 128,
-   "price": 14099,
+   "price": 15999,
    "net": "4G",
    "q": 5,
    "src": "PriceTeq",
-   "store": "Aman Stores Egypt",
-   "stores": 3,
-   "high": 18447,
+   "store": "2B Egypt",
+   "stores": 9,
+   "high": 17110,
    "specs": {
     "screen": "6.75",
     "hz": "120",
@@ -817,18 +899,22 @@
      "8/256"
     ]
    },
-   "id": "vivo-y31d"
+   "id": "vivo-y31d",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 14999,
+   "cheapStore": "Raya Shop Egypt"
   },
   {
    "brand": "Realme",
    "model": "C100",
    "ram": 6,
    "storage": 128,
-   "price": 14550,
+   "price": 14923,
    "net": "4G",
    "q": 5,
    "src": "PriceTeq",
-   "store": "Raneen Egypt",
+   "store": "Aman Stores Egypt",
    "stores": 10,
    "high": 15675,
    "specs": {
@@ -848,20 +934,24 @@
     ],
     "res": "720x1570"
    },
-   "id": "realme-c100"
+   "id": "realme-c100",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 14199,
+   "cheapStore": "Sharaf DG Egypt"
   },
   {
    "brand": "Infinix",
    "model": "Note Edge",
    "ram": 8,
    "storage": 256,
-   "price": 14990,
+   "price": 16999,
    "net": "5G",
    "q": 7,
    "src": "Bkam",
-   "store": "Elghazawy",
-   "stores": 1,
-   "high": 14990,
+   "store": "Vodafone Egypt",
+   "stores": 11,
+   "high": 18499,
    "specs": {
     "screen": "6.78",
     "hz": "120",
@@ -878,20 +968,24 @@
     "front": "13",
     "rear": "50"
    },
-   "id": "infinix-note-edge"
+   "id": "infinix-note-edge",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 14999,
+   "cheapStore": "Ehab Center Egypt"
   },
   {
    "brand": "Realme",
    "model": "C85",
    "ram": 8,
    "storage": 256,
-   "price": 11250,
+   "price": 12399,
    "net": "4G",
    "q": 6,
    "src": "Bkam",
-   "store": "Jumia Egypt",
-   "stores": 4,
-   "high": 13721,
+   "store": "Aman Stores Egypt",
+   "stores": 7,
+   "high": 13260,
    "specs": {
     "screen": "6.8",
     "hz": "144",
@@ -909,20 +1003,24 @@
      "8/256"
     ]
    },
-   "id": "realme-c85"
+   "id": "realme-c85",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 12000,
+   "cheapStore": "Kimo Store Egypt"
   },
   {
    "brand": "Xiaomi",
    "model": "Redmi Note 17",
    "ram": 6,
    "storage": 256,
-   "price": 16200,
+   "price": 15999,
    "net": "4G",
    "q": 7,
    "src": "PriceTeq",
-   "store": "El Avocato Mobile Egypt",
-   "stores": 10,
-   "high": 18280,
+   "store": "Etisalat Egypt",
+   "stores": 11,
+   "high": 18499,
    "specs": {
     "screen": "6.99",
     "hz": "120",
@@ -940,20 +1038,24 @@
      "8/256"
     ]
    },
-   "id": "xiaomi-redmi-note-17"
+   "id": "xiaomi-redmi-note-17",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 14999,
+   "cheapStore": "Raneen Egypt"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A17 5G",
    "ram": 8,
    "storage": 256,
-   "price": 13999,
+   "price": 20749,
    "net": "5G",
    "q": 7,
    "src": "Bkam",
-   "store": "Noon Egypt",
-   "stores": 1,
-   "high": 13999,
+   "store": "2B Egypt",
+   "stores": 16,
+   "high": 25505,
    "specs": {
     "chip": "Exynos 1330",
     "screen": "6.7",
@@ -972,20 +1074,24 @@
      "8/256"
     ]
    },
-   "id": "samsung-galaxy-a17-5g"
+   "id": "samsung-galaxy-a17-5g",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 18400,
+   "cheapStore": "El Avocato Mobile Egypt"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A27",
    "ram": 8,
    "storage": 128,
-   "price": 16400,
+   "price": 20999,
    "net": "5G",
    "q": 7,
    "src": "PriceTeq",
-   "store": "El Avocato Mobile Egypt",
-   "stores": 2,
-   "high": 16500,
+   "store": "East Asia Egypt",
+   "stores": 17,
+   "high": 24020,
    "specs": {
     "screen": "6.7",
     "hz": "120",
@@ -998,7 +1104,11 @@
     "w": "25",
     "res": "1080x2340"
    },
-   "id": "samsung-galaxy-a27"
+   "id": "samsung-galaxy-a27",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 18400,
+   "cheapStore": "El Avocato Mobile Egypt"
   },
   {
    "brand": "Xiaomi",
@@ -1031,20 +1141,22 @@
     "front": "20",
     "rear": "200"
    },
-   "id": "xiaomi-redmi-note-15-pro"
+   "id": "xiaomi-redmi-note-15-pro",
+   "price_changed_at": "2026-12-07",
+   "last_verified_at": null
   },
   {
    "brand": "Honor",
    "model": "600 Lite",
    "ram": 8,
    "storage": 256,
-   "price": 20999,
+   "price": 22310,
    "net": "5G",
    "q": 7,
    "src": "Bkam",
-   "store": "Jumia Egypt",
+   "store": "Elghazawy Egypt",
    "stores": 8,
-   "high": 26000,
+   "high": 23499,
    "specs": {
     "screen": "6.6",
     "hz": "120",
@@ -1062,20 +1174,24 @@
     ],
     "res": "1200x2600"
    },
-   "id": "honor-600-lite"
+   "id": "honor-600-lite",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 20999,
+   "cheapStore": "Etisalat Egypt"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A56",
    "ram": 8,
    "storage": 256,
-   "price": 22199,
+   "price": 26799,
    "net": "5G",
    "q": 8,
    "src": "Bkam",
-   "store": "Noon Egypt",
-   "stores": 1,
-   "high": 22199,
+   "store": "B.TECH Egypt",
+   "stores": 5,
+   "high": 29999,
    "specs": {
     "screen": "6.7",
     "hz": "120",
@@ -1095,7 +1211,11 @@
     ],
     "res": "1080x2340"
    },
-   "id": "samsung-galaxy-a56"
+   "id": "samsung-galaxy-a56",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 25869,
+   "cheapStore": "Raneen Egypt"
   },
   {
    "brand": "Honor",
@@ -1126,20 +1246,22 @@
     "batt": "8300",
     "front": "16"
    },
-   "id": "honor-x9d"
+   "id": "honor-x9d",
+   "price_changed_at": "2026-12-19",
+   "last_verified_at": null
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A37",
    "ram": 8,
    "storage": 256,
-   "price": 24000,
+   "price": 28499,
    "net": "5G",
    "q": 8,
    "src": "PriceTeq",
-   "store": "El Avocato Mobile Egypt",
-   "stores": 18,
-   "high": 31360,
+   "store": "XPRS Egypt",
+   "stores": 17,
+   "high": 33545,
    "specs": {
     "screen": "6.7",
     "hz": "120",
@@ -1158,20 +1280,24 @@
     ],
     "res": "1080x2340"
    },
-   "id": "samsung-galaxy-a37"
+   "id": "samsung-galaxy-a37",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 24000,
+   "cheapStore": "El Avocato Mobile Egypt"
   },
   {
    "brand": "Vivo",
    "model": "V70 FE",
    "ram": 8,
    "storage": 256,
-   "price": 25666,
+   "price": 27574,
    "net": "5G",
    "q": 8,
    "src": "PriceTeq",
-   "store": "Aman Stores Egypt",
-   "stores": 8,
-   "high": 30351,
+   "store": "Elshennawy Stores Egypt",
+   "stores": 4,
+   "high": 28294,
    "specs": {
     "screen": "6.83",
     "hz": "120",
@@ -1190,20 +1316,24 @@
      "8/512"
     ]
    },
-   "id": "vivo-v70-fe"
+   "id": "vivo-v70-fe",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 25999,
+   "cheapStore": "Raya Shop Egypt"
   },
   {
    "brand": "Oppo",
    "model": "Reno 15f",
    "ram": 8,
    "storage": 256,
-   "price": 22049,
+   "price": 30999,
    "net": "5G",
    "q": 8,
    "src": "Bkam",
-   "store": "Riz Shop",
-   "stores": 1,
-   "high": 22049,
+   "store": "Raya Shop Egypt",
+   "stores": 8,
+   "high": 32390,
    "specs": {
     "screen": "6.57",
     "hz": "120",
@@ -1222,20 +1352,24 @@
     ],
     "res": "1080x2372"
    },
-   "id": "oppo-reno-15f"
+   "id": "oppo-reno-15f",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 28450,
+   "cheapStore": "Raneen Egypt"
   },
   {
    "brand": "Infinix",
    "model": "Note 60 Pro",
    "ram": 12,
    "storage": 256,
-   "price": 25799,
+   "price": 25999,
    "net": "5G",
    "q": 8,
    "src": "PriceTeq",
-   "store": "Vodafone Egypt",
-   "stores": 9,
-   "high": 31222,
+   "store": "Raneen Egypt",
+   "stores": 7,
+   "high": 27990,
    "specs": {
     "screen": "6.78",
     "hz": "144",
@@ -1252,20 +1386,24 @@
     ],
     "front": "13"
    },
-   "id": "infinix-note-60-pro"
+   "id": "infinix-note-60-pro",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 24999,
+   "cheapStore": "Elghazawy Egypt"
   },
   {
    "brand": "Realme",
    "model": "16 Pro",
    "ram": 12,
    "storage": 256,
-   "price": 27899,
+   "price": 30459,
    "net": "5G",
    "q": 8,
    "src": "PriceTeq",
-   "store": "Aman Stores Egypt",
-   "stores": 7,
-   "high": 39088,
+   "store": "2B Egypt",
+   "stores": 6,
+   "high": 32500,
    "specs": {
     "screen": "6.78",
     "hz": "144",
@@ -1281,20 +1419,24 @@
     "front": "50",
     "rear": "200"
    },
-   "id": "realme-16-pro"
+   "id": "realme-16-pro",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 28900,
+   "cheapStore": "Raneen Egypt"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy A57",
    "ram": 8,
    "storage": 256,
-   "price": 27490,
+   "price": 32249,
    "net": "5G",
    "q": 9,
    "src": "Bkam",
-   "store": "Raya Shop",
-   "stores": 1,
-   "high": 27490,
+   "store": "2B Egypt",
+   "stores": 14,
+   "high": 37500,
    "specs": {
     "screen": "6.7",
     "hz": "120",
@@ -1307,20 +1449,24 @@
     "w": "45",
     "res": "1080×2340"
    },
-   "id": "samsung-galaxy-a57"
+   "id": "samsung-galaxy-a57",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 28800,
+   "cheapStore": "Mobile Masr Egypt"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy S26 Ultra",
    "ram": 12,
    "storage": 256,
-   "price": 54999,
+   "price": 73500,
    "net": "5G",
    "q": 10,
    "src": "PriceTeq",
-   "store": "Ennap Egypt",
-   "stores": 23,
-   "high": 90820,
+   "store": "Etisalat Egypt",
+   "stores": 22,
+   "high": 85999,
    "specs": {
     "screen": "6.9",
     "hz": "120",
@@ -1337,20 +1483,25 @@
     "res": "1440x3120",
     "front": "12"
    },
-   "id": "samsung-galaxy-s26-ultra"
+   "id": "samsung-galaxy-s26-ultra",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": null,
+   "cheapStore": null,
+   "cheapNote": "فيه عروض أرخص — اتأكد من المتجر"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy S26 FE",
    "ram": 8,
    "storage": 256,
-   "price": 38999,
+   "price": 41500,
    "net": "5G",
    "q": 9,
    "src": "PriceTeq",
-   "store": "Technology Valley Egypt",
+   "store": "Raneen Egypt",
    "stores": 14,
-   "high": 55034,
+   "high": 50025,
    "specs": {
     "screen": "6.7",
     "hz": "120",
@@ -1368,20 +1519,24 @@
     "res": "1080x2340",
     "rear": "50"
    },
-   "id": "samsung-galaxy-s26-fe"
+   "id": "samsung-galaxy-s26-fe",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 38899,
+   "cheapStore": "Technology Valley Egypt"
   },
   {
    "brand": "Samsung",
    "model": "Galaxy S25 Ultra",
    "ram": 12,
    "storage": 256,
-   "price": 62900,
+   "price": 80888,
    "net": "5G",
    "q": 10,
    "src": "Bkam",
-   "store": "Jumia Egypt",
-   "stores": 1,
-   "high": 62900,
+   "store": "XPRS Egypt",
+   "stores": 9,
+   "high": 84999,
    "specs": {
     "screen": "6.9",
     "hz": "120",
@@ -1398,20 +1553,24 @@
     ],
     "res": "1440x3120"
    },
-   "id": "samsung-galaxy-s25-ultra"
+   "id": "samsung-galaxy-s25-ultra",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": 77299,
+   "cheapStore": "Technology Valley Egypt"
   },
   {
    "brand": "Apple",
    "model": "iPhone 17 (مستورد بدون ضمان الوكيل)",
    "ram": 8,
    "storage": 256,
-   "price": 45500,
+   "price": 76500,
    "net": "5G",
    "q": 9,
    "src": "Bkam",
-   "store": "Elshennawy",
-   "stores": 10,
-   "high": 79999,
+   "store": "Elshennawy Stores Egypt",
+   "stores": 17,
+   "high": 80709,
    "specs": {
     "screen": "6.3",
     "hz": "120",
@@ -1427,20 +1586,25 @@
     ],
     "fps": "Face ID"
    },
-   "id": "apple-iphone-17"
+   "id": "apple-iphone-17",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": null,
+   "cheapStore": null,
+   "cheapNote": "فيه عروض أرخص — اتأكد من المتجر"
   },
   {
    "brand": "Apple",
    "model": "iPhone 17 Pro",
    "ram": 12,
    "storage": 256,
-   "price": 63600,
+   "price": 86500,
    "net": "5G",
    "q": 10,
    "src": "PriceTeq",
-   "store": "Mobile Masr Egypt",
-   "stores": 11,
-   "high": 113949,
+   "store": "Elshennawy Stores Egypt",
+   "stores": 9,
+   "high": 102415,
    "specs": {
     "screen": "6.3",
     "hz": "120",
@@ -1456,7 +1620,12 @@
     "res": "1206x2622",
     "fps": "Face ID"
    },
-   "id": "apple-iphone-17-pro"
+   "id": "apple-iphone-17-pro",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": null,
+   "cheapStore": null,
+   "cheapNote": "فيه عروض أرخص — اتأكد من المتجر"
   },
   {
    "brand": "Apple",
@@ -1485,20 +1654,22 @@
     "front": "18",
     "fps": "Face ID"
    },
-   "id": "apple-iphone-17-pro-max"
+   "id": "apple-iphone-17-pro-max",
+   "price_changed_at": "2026-12-07",
+   "last_verified_at": null
   },
   {
    "brand": "Apple",
    "model": "iPhone 18 Pro",
    "ram": 12,
    "storage": 256,
-   "price": 73990,
+   "price": 104999,
    "net": "5G",
    "q": 10,
    "src": "PriceTeq",
-   "store": "Smart Koshk Egypt",
-   "stores": 8,
-   "high": 120059,
+   "store": "Raneen Egypt",
+   "stores": 7,
+   "high": 112000,
    "specs": {
     "screen": "6.3",
     "hz": "120",
@@ -1514,20 +1685,25 @@
     "rear": "48",
     "fps": "Face ID"
    },
-   "id": "apple-iphone-18-pro"
+   "id": "apple-iphone-18-pro",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": null,
+   "cheapStore": null,
+   "cheapNote": "فيه عروض أرخص — اتأكد من المتجر"
   },
   {
    "brand": "Apple",
    "model": "iPhone 18 Pro Max",
    "ram": 12,
    "storage": 256,
-   "price": 79990,
+   "price": 113499,
    "net": "5G",
    "q": 10,
    "src": "PriceTeq",
-   "store": "Smart Koshk Egypt",
-   "stores": 19,
-   "high": 147218,
+   "store": "Raneen Egypt",
+   "stores": 18,
+   "high": 129000,
    "specs": {
     "screen": "6.9",
     "hz": "120",
@@ -1543,7 +1719,12 @@
     ],
     "fps": "Face ID"
    },
-   "id": "apple-iphone-18-pro-max"
+   "id": "apple-iphone-18-pro-max",
+   "price_changed_at": "2026-12-24",
+   "last_verified_at": "2026-12-24",
+   "cheap": null,
+   "cheapStore": null,
+   "cheapNote": "فيه عروض أرخص — اتأكد من المتجر"
   }
  ]
 }
