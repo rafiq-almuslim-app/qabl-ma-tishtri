@@ -164,7 +164,7 @@
    },
    "id": "honor-play-20a",
    "price_changed_at": "2026-12-26",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "cheap": 7699,
    "cheapStore": "Technology Valley Egypt"
   },
@@ -864,13 +864,13 @@
    "model": "Y21d",
    "ram": 6,
    "storage": 256,
-   "price": 12850,
+   "price": 9999,
    "net": "4G",
    "q": 4,
-   "src": "PriceTeq",
-   "store": "Etisalat Egypt",
-   "stores": 12,
-   "high": 14350,
+   "src": "Vodafone Egypt",
+   "store": "Vodafone Egypt",
+   "stores": 1,
+   "high": 9999,
    "specs": {
     "screen": "6.51",
     "chip": "Mediatek MT6765 Helio P35",
@@ -887,8 +887,9 @@
     "hz": ""
    },
    "id": "vivo-y21",
-   "price_changed_at": "2026-12-19",
-   "last_verified_at": null
+   "price_changed_at": "2026-12-27",
+   "last_verified_at": "2026-12-27",
+   "cheap": null
   },
   {
    "brand": "Vivo",
@@ -1347,11 +1348,11 @@
    "model": "Reno 15f",
    "ram": 8,
    "storage": 256,
-   "price": 30999,
+   "price": 29999,
    "net": "5G",
    "q": 8,
-   "src": "Bkam",
-   "store": "Raya Shop Egypt",
+   "src": "PriceTeq",
+   "store": "Vodafone Egypt",
    "stores": 8,
    "high": 32390,
    "specs": {
@@ -1373,10 +1374,10 @@
     "res": "1080x2372"
    },
    "id": "oppo-reno-15f",
-   "price_changed_at": "2026-12-24",
-   "last_verified_at": "2026-12-24",
-   "cheap": 28450,
-   "cheapStore": "Raneen Egypt"
+   "price_changed_at": "2026-12-27",
+   "last_verified_at": "2026-12-27",
+   "cheap": 26666,
+   "cheapStore": "Raya Shop Egypt"
   },
   {
    "brand": "Infinix",
